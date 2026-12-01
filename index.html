@@ -89,7 +89,6 @@ h2{text-align:center;font:700 clamp(27px,4vw,38px)/1.2 var(--serif);margin:6px 0
 .epoch>div:last-child{padding:14px 18px}
 .epoch h3{font:700 22px var(--serif);color:var(--goldl)}
 .epoch h3+p{color:var(--muted);font-size:14.5px}
-.epoch.soon{opacity:.65}
 .topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:10px}
 .topic{display:flex;gap:9px;align-items:center;font-size:14px;line-height:1.3}
 .topic img{width:40px;height:40px;object-fit:cover;object-position:top;border-radius:50%;border:2px solid var(--gold);flex:none}
@@ -220,7 +219,7 @@ ru:{n_try:"Попробовать",n_screens:"Экраны",n_river:"Река",n
  words_h:"Слова из «Лесных учений»",words_p:"Нажмите на слово. Голос синтезированный, хинди.",
  k_screens:"Приложение",screens_h:"Как это выглядит",screens_p:"Снимки собраны из самого приложения. Интерфейс есть и на английском.",
  shots:{river:"Река тем",topic:"Две пряди",words:"Новое слово",forge:"Кузница сандхи",play:"Театр",chariot:"Колесница разума",salt:"Соль в воде",wheel:"Колесо причин",elephant:"Слон в темноте",dancer:"Танцовщица",lotus:"Синий лотос",loom:"Ткач",moth:"Мотылёк и свеча",lens:"Что сказано",charkha:"Ровная нить",mirror:"Зеркало"},
- k_river:"Маршрут",river_h:"Река знания",river_p:"Готовые участки открыты, остальные достраиваются.",soon:"Участок строится",
+ k_river:"Маршрут",river_h:"Река знания",river_p:"От Упанишад до Нового времени.",
  k_plays:"Театр",plays_h:"Спектакли",plays_p:"Реконструкции по мотивам текстов и споров. Где разговор сочинён, это сказано прямо в спектакле.",
  k_dl:"Скачать",dl_h:"Взять с собой",dl_sub:"Бесплатно.",get:"Скачать",notes:"Что нового и все файлы",
  steps:{android:[["Скачайте APK","Откройте эту страницу на телефоне и нажмите «Скачать»."],["Разрешите установку","Android спросит, можно ли ставить приложения из браузера. Разрешите для этой установки."],["Назовите себя","Приложение напишет ваше имя деванагари и откроет реку."]],
@@ -243,7 +242,7 @@ en:{n_try:"Try it",n_screens:"Screens",n_river:"River",n_dl:"Download",n_faq:"FA
  words_h:"Words from the Forest Teachings",words_p:"Tap a word. The voice is a synthetic Hindi one.",
  k_screens:"The app",screens_h:"How it looks",screens_p:"Screens rendered from the app itself, shown in Russian. The interface is also available in English.",
  shots:{river:"River of topics",topic:"Two strands",words:"A new word",forge:"Sandhi forge",play:"Theater",chariot:"Chariot of reason",salt:"Salt in water",wheel:"Wheel of causes",elephant:"Elephant in the dark",dancer:"The dancer",lotus:"Blue lotus",loom:"The weaver",moth:"Moth and candle",lens:"What is said",charkha:"The even thread",mirror:"Mirror"},
- k_river:"The route",river_h:"River of knowledge",river_p:"Finished stretches are open, the rest are being built.",soon:"This stretch is being built",
+ k_river:"The route",river_h:"River of knowledge",river_p:"From the Upanishads to the Modern Age.",
  k_plays:"Theater",plays_h:"Plays",plays_p:"Reconstructions inspired by texts and disputes. Where a conversation is invented, the play says so.",
  k_dl:"Download",dl_h:"Take it with you",dl_sub:"Free.",get:"Download",notes:"Release notes and all files",
  steps:{android:[["Download the APK","Open this page on your phone and tap Download."],["Allow the install","Android asks whether your browser may install apps. Allow it for this install."],["Say your name","The app writes it in Devanagari and opens the river."]],
@@ -345,10 +344,9 @@ function render(){
   el("#feats",t.feats.map(([h,p])=>`<article class="feat"><h3>${h}</h3><p>${p}</p></article>`).join(""));
   renderDemo();
   el("#rail",SCREENS.map(s=>`<figure><img src="img/screens/${s}.webp" alt="${t.shots[s]}" loading="lazy" width="430" height="930"><figcaption>${t.shots[s]}</figcaption></figure>`).join(""));
-  el("#epochs",DATA.epochs.map(e=>{
-    const ready=e.topics.length>0;
-    const list=ready?`<div class="topics">${e.topics.map(x=>`<div class="topic"><img src="img/topics/${x.id}.webp" alt="" loading="lazy" width="40" height="40"><span>${x.title[L]}<small>${x.source[L]}</small></span></div>`).join("")}</div>`:`<p><em>${t.soon}</em></p>`;
-    return `<article class="epoch${ready?"":" soon"}"><div class="art"${ready?` style="background-image:url(img/river/${e.id}.webp)"`:""}></div><div><h3>${e.title[L]}</h3><p>${e.subtitle[L]}</p>${list}</div></article>`;
+  el("#epochs",DATA.epochs.filter(e=>e.topics.length).map(e=>{
+    const list=e.topics.map(x=>`<div class="topic"><img src="img/topics/${x.id}.webp" alt="" loading="lazy" width="40" height="40"><span>${x.title[L]}<small>${x.source[L]}</small></span></div>`).join("");
+    return `<article class="epoch"><div class="art" style="background-image:url(img/river/${e.id}.webp)"></div><div><h3>${e.title[L]}</h3><p>${e.subtitle[L]}</p><div class="topics">${list}</div></div></article>`;
   }).join(""));
   el("#plays",DATA.plays.map(p=>`<span>${p[L]}</span>`).join(""));
   el("#qa",t.faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join(""));
