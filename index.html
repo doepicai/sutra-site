@@ -26,9 +26,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--goldl);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 18px}
 nav{position:sticky;top:0;z-index:9;background:rgba(23,16,31,.94);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:16px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font:700 22px var(--serif);color:var(--cream);text-decoration:none}
-.brand img{border-radius:9px}
+nav .wrap{display:flex;align-items:center;gap:16px;height:84px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand .mark{width:60px;height:60px}
+.brand .word-mark{height:66px;width:auto;filter:brightness(1.18)}
 .menu{display:flex;gap:18px;margin-left:auto}
 .menu a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
 .menu a:hover{color:var(--goldl)}
@@ -54,7 +55,7 @@ h1 em{font-style:normal;color:var(--goldl)}
 .stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .stat b{display:block;font:700 34px var(--serif);color:var(--goldl)}
 .stat span{color:var(--muted);font-size:14px}
-section{padding:54px 0;scroll-margin-top:50px}
+section{padding:54px 0;scroll-margin-top:74px}
 .band{background:linear-gradient(180deg,#1f1429,#2a1a33,#1f1429)}
 .kicker{text-align:center;color:var(--saffron);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
 h2{text-align:center;font:700 clamp(27px,4vw,38px)/1.2 var(--serif);margin:6px 0 12px}
@@ -116,13 +117,13 @@ details p{color:var(--muted);padding-bottom:15px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:15px}
 footer a{margin:0 8px;display:inline-block}
 @media(max-width:900px){.menu{display:none}.soc{margin-left:auto}.hero{grid-template-columns:1fr;text-align:center}.cta,.chips{justify-content:center}.lead{margin:0 auto}.feats,.steps{grid-template-columns:1fr}.arch{width:min(80%,320px)}}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.epoch{grid-template-columns:1fr}.epoch .art{height:110px;min-height:0}.soc{gap:9px}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.epoch{grid-template-columns:1fr}.epoch .art{height:110px;min-height:0}.soc{gap:9px}nav .wrap{gap:9px;padding:0 12px}.brand{gap:7px}.brand .mark{width:46px;height:46px}.brand .word-mark{height:44px}.lang{padding:3px 9px}}@media(max-width:360px){.brand .word-mark{height:34px}.brand .mark{width:38px;height:38px}.soc{gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
-  <a class="brand" href="#top"><img src="img/apple-touch-icon.png" alt="" width="34" height="34">Sutra</a>
+  <a class="brand" href="#top"><img class="mark" src="img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="img/wordmark.webp" alt="Sutra"></a>
   <div class="menu"><a href="#try" data-t="n_try"></a><a href="#screens" data-t="n_screens"></a><a href="#river" data-t="n_river"></a><a href="#download" data-t="n_dl"></a><a href="#faq" data-t="n_faq"></a></div>
   <div class="soc"><a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
     <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg></a>
