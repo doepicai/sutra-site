@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Девлог Sutra — статьи о разработке ККИ по философии Индии и санскриту</title>
+<meta name="description" content="Дневник разработки игры Sutra: статьи о создании коллекционной карточной игры (ККИ) Шастрартха, святилища Упанишад, 5 дизайнах рамок MTG, 3D-осмотре карт и живых диорамах.">
+<link rel="canonical" href="https://sutra.doepic.ai/devlog/">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://sutra.doepic.ai/devlog/">
+<meta property="og:title" content="Девлог Sutra — разработка ККИ по философии Индии и санскриту">
+<meta property="og:description" content="Полноценные статьи с разборами и скриншотами: как Sutra превращается в коллекционную карточную игру в стиле «Ожившей миниатюры».">
+<meta property="og:image" content="https://sutra.doepic.ai/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  "name": "Девлог Sutra",
+  "description": "Хроника разработки коллекционной карточной игры Sutra о философии Индии и санскрите.",
+  "url": "https://sutra.doepic.ai/devlog/",
+  "inLanguage": "ru",
+  "publisher": {
+    "@type": "Organization",
+    "name": "doepic.ai",
+    "url": "https://doepic.ai"
+  },
+  "blogPost": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Святилище глав и 5 тематических паков Упанишад",
+      "datePublished": "2026-12-02",
+      "url": "https://sutra.doepic.ai/devlog/sanctuary-and-packs.html"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Полноценные карты в духе MTG, 5 дизайнов рамок и спрайтовые цифры",
+      "datePublished": "2026-12-02",
+      "url": "https://sutra.doepic.ai/devlog/mtg-cards-and-frames.html"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Механика Шастрартхи: зоны, стек LIFO, Даршаны, Праманы и 3D-осмотр",
+      "datePublished": "2026-12-01",
+      "url": "https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html"
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "От 4 проб единой игры к ККИ-основе и живым диорамам",
+      "datePublished": "2026-11-30",
+      "url": "https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Основная навигация">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../index.html#ccg">Карточная игра</a>
+      <a href="../index.html#screens">Экраны</a>
+      <a href="./" aria-current="page">Девлог</a>
+      <a href="../index.html#river">Река</a>
+      <a href="../index.html#download">Скачать</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../en/devlog/" onclick="try{localStorage.setItem('lang','en')}catch{}" aria-label="Switch to English">EN</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Девлог</span>
+    </nav>
+    <p class="kicker">Дневник разработки · Devlog</p>
+    <h1>Как создаётся <em>Sutra</em></h1>
+    <p class="lead">Подробные статьи о разработке коллекционной карточной игры по философии Индии и санскриту: что уже сделано, как устроены механики и графика, и над чем мы работаем прямо сейчас.</p>
+  </div>
+</header>
+
+<main class="hub-main">
+  <div class="wrap">
+    <div class="filter-note">
+      <span class="badge">4 подробных разбора</span>
+      <span class="badge">Скриншоты из сборки</span>
+      <span class="badge">Архитектура ККИ и арт</span>
+    </div>
+
+    <section class="articles-grid" aria-label="Список статей девлога">
+      <article class="post-card">
+        <div class="post-thumb">
+          <img src="../img/screens/sanctuary.webp" alt="Святилище Упанишад в приложении Sutra с живыми артефактами" width="430" height="930" fetchpriority="high">
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <time datetime="2026-12-02">2 декабря 2026</time>
+            <span class="badge">Упанишады · Паки</span>
+          </div>
+          <h2>Святилище глав и 5 тематических паков Упанишад</h2>
+          <p>Почему мы убрали плоские списки кнопок в разделе Упанишад, заменив их интерактивным Святилищем с живыми артефактами, и как собрали большую колоду на 24+ карты и 5 расписных бустеров по 5 карт.</p>
+          <a class="read-more" href="sanctuary-and-packs.html">Читать разбор →</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-thumb">
+          <img src="../img/screens/card_probes.webp" alt="5 вариантов дизайна рамок карт Sutra в стиле MTG" width="430" height="930">
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <time datetime="2026-12-02">2 декабря 2026</time>
+            <span class="badge">Графика карт · UI</span>
+          </div>
+          <h2>Полноценные карты MTG, 5 дизайнов рамок и спрайтовые цифры</h2>
+          <p>Переход к тонкой 5% рамке, чтобы 90% площади карты занимали иллюстрации «Ожившей миниатюры» (512×512), пять переключаемых тем оформления, спрайтовые цифры 0–9 и подсказки по тапу.</p>
+          <a class="read-more" href="mtg-cards-and-frames.html">Читать разбор →</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-thumb">
+          <img src="../img/screens/ccg_duel.webp" alt="ККИ-дуэль Шастрартха на доске с существами и маной" width="430" height="930" loading="lazy">
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <time datetime="2026-12-01">1 декабря 2026</time>
+            <span class="badge">Геймдизайн · Движок</span>
+          </div>
+          <h2>Механика Шастрартхи: зоны, стек LIFO, Даршаны, Праманы и 3D-осмотр</h2>
+          <p>Разбор карточного движка: зоны колоды, руки, стола и Бардо, стек эффектов LIFO, три философские школы, альтернативная победа сбором 3 Праман и 3D-осмотр карт с комментариями попугая Шуки.</p>
+          <a class="read-more" href="shastrartha-ccg-mechanics.html">Читать разбор →</a>
+        </div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-thumb">
+          <img src="../img/screens/probes_hub.webp" alt="Хаб 4 игровых проб Sutra: тактика, гхат, ладья и ККИ" width="430" height="930" loading="lazy">
+        </div>
+        <div class="post-body">
+          <div class="post-meta">
+            <time datetime="2026-11-30">30 ноября 2026</time>
+            <span class="badge">Прототипы · История</span>
+          </div>
+          <h2>От 4 проб единой игры к ККИ-основе и живым диорамам</h2>
+          <p>Как мы проверили 4 разных жанровых прототипа (тактическую дуэль, 2D-приключение на гхате, речную одиссею и ККИ), почему победила карточная система и как она связала санскрит, театр и 8 эпох.</p>
+          <a class="read-more" href="from-four-probes-to-ccg.html">Читать разбор →</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="roadmap" aria-label="Текущий статус и планы разработки">
+      <p class="kicker">Что делается сейчас</p>
+      <h2>Дорожная карта ближайших обновлений</h2>
+      <p style="color:var(--muted);max-width:65ch">После запуска ядра ККИ и святилища Упанишад фокус смещается на расширение карточного пула, перенос остальных эпох в формат святилищ и полировку дуэльного ИИ.</p>
+      <div class="roadmap-grid">
+        <div class="road-item">
+          <small>В работе</small>
+          <h3>Новые паки по эпохам</h3>
+          <p>Готовятся тематические паки и святилища для эпох «Ушедшие из дома» (Будда, джайны, чарвака) и «Эпос и Гита».</p>
+        </div>
+        <div class="road-item">
+          <small>В работе</small>
+          <h3>Баланс и 30-карточная мета</h3>
+          <p>Тонкая настройка кривой маны (1→7) и 5 именных Сутр набора «Тайна Леса», открываемых за победы на гхатах.</p>
+        </div>
+        <div class="road-item">
+          <small>Следующий шаг</small>
+          <h3>Озвучка и ИИ-оппоненты</h3>
+          <p>Уникальные реплики мудрецов в начале дуэли и расширение словаря санскрита с аудиопроизношением.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · санскрит и мысль Индии<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../index.html">Главная</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+      <a href="https://github.com/doepicai/sutra-site/releases/latest" target="_blank" rel="noopener">Скачать</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Святилище глав и 5 тематических паков Упанишад — Девлог Sutra</title>
+<meta name="description" content="Как в Sutra заменили плоские списки уроков на интерактивное Святилище Упанишад с живыми артефактами, большой колодой на 24+ карты и 5 тематическими паками рассказов.">
+<link rel="canonical" href="https://sutra.doepic.ai/devlog/sanctuary-and-packs.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/sanctuary-and-packs.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://sutra.doepic.ai/devlog/sanctuary-and-packs.html">
+<meta property="og:title" content="Святилище глав и 5 тематических паков Упанишад — Девлог Sutra">
+<meta property="og:description" content="Замена плоских меню на графическое Святилище с артефактами и система 5 расписных паков по главам Упанишад.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/sanctuary.webp">
+<meta property="article:published_time" content="2026-12-02T10:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, ККИ, Упанишады, геймдизайн">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Святилище глав и 5 тематических паков Упанишад",
+  "description": "Как в Sutra заменили плоские списки уроков на интерактивное Святилище Упанишад с живыми артефактами, большой колодой и 5 паками рассказов.",
+  "image": "https://sutra.doepic.ai/img/screens/sanctuary.webp",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "ru",
+  "mainEntityOfPage": "https://sutra.doepic.ai/devlog/sanctuary-and-packs.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Девлог", "item": "https://sutra.doepic.ai/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "Святилище глав и 5 паков Упанишад", "item": "https://sutra.doepic.ai/devlog/sanctuary-and-packs.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Основная навигация">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../index.html#ccg">Карточная игра</a>
+      <a href="../index.html#screens">Экраны</a>
+      <a href="./" aria-current="page">Девлог</a>
+      <a href="../index.html#river">Река</a>
+      <a href="../index.html#download">Скачать</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../en/devlog/sanctuary-and-packs.html" onclick="try{localStorage.setItem('lang','en')}catch{}" aria-label="Switch to English">EN</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Девлог</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Святилище и паки</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-12-02">2 декабря 2026</time>
+      <span class="badge">Упанишады · Паки</span>
+    </div>
+    <h1>Святилище глав и 5 тематических паков Упанишад</h1>
+    <p class="lead">Почему мы отказались от плоских списков кнопок в пользу графического Святилища с живыми артефактами и как устроены 5 расписных паков, связывающих сюжет с коллекционной колодой.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>Проблема: плоские меню убивают атмосферу</h2>
+    <p>На ранних этапах Sutra экран каждой темы выглядел как привычная образовательная карточка: заголовок, несколько кнопок («Прядь Слова», «Прядь Мысли», «Гость у костра») и переход к следующей сцене. Технически это работало, но эмоционально разрушало иллюзию погружения в «Ожившую миниатюру».</p>
+    <p>Когда игрок открывает эпоху «Лесные учения» (Упанишады), он должен попадать не в список настроек, а в живое пространство. Именно так родилась идея <strong>Святилища главы</strong> — интерактивной диорамы-хаба, где каждая точка интереса представлена собственным предметом.</p>
+
+    <figure class="shot">
+      <img src="../img/screens/sanctuary.webp" alt="Экран Святилища Упанишад с кликабельными артефактами и доступом к колоде" width="430" height="930" fetchpriority="high">
+      <figcaption>Святилище Упанишад: вместо текстовых кнопок игрок взаимодействует с артефактами сцены.</figcaption>
+    </figure>
+
+    <h2>Как устроено Святилище</h2>
+    <p>Внутри Святилища игрок видит единую композицию из нескольких кликабельных артефактов, каждый из которых ведёт в свою часть цикла обучения и игры:</p>
+    <ul>
+      <li><strong>Лампада Рассказа</strong> — открывает живую диораму главы (например, верёвку и лампу или соль в воде), где сначала происходит действие руками, а уже потом появляется философское объяснение.</li>
+      <li><strong>Кузница Доводов и Слов</strong> — переносит к практике санскрита, чтению деванагари и сборке сандхи.</li>
+      <li><strong>Костёр Диспута</strong> — запускает дуэль или встречу с гостем из другой традиции.</li>
+      <li><strong>Сундук Набора</strong> — открывает тематический пак карт именно этой главы.</li>
+    </ul>
+
+    <h2>5 тематических паков по 5 карт</h2>
+    <p>Чтобы коллекционная карточная игра (ККИ) не существовала отдельно от философского курса, мы привязали набор <em>«Тайна Леса: Упанишады»</em> (<code>kUpanishadDeckSet</code>) к пяти ключевым гхатам-главам эпохи. Проходя главу и побеждая в испытании, игрок открывает доступ к именным картам и расписному паку рассказа:</p>
+    <ol>
+      <li><strong>Вопрос Начикетаса</strong> (नचिकेतस्) — 5 карт Врат Смерти: «Три ночи у порога», «Начикетас» и «Аватара Ямы».</li>
+      <li><strong>Колесница</strong> (रथ) — 5 карт пути из Катха-упанишады: «Вожжи Буддхи», «Возничий», «Гаруда» и «Слон Мудрости».</li>
+      <li><strong>Ты есть То</strong> (तत्त्वमसि) — 5 карт скрытой сути из Чхандогья-упанишады: «Семя Баньяна», «Соль в воде» и «Печать Атмана».</li>
+      <li><strong>Не это, не это</strong> (नेति नेति) — 5 карт различения: «Чистый Свидетель», «Покров Майи» и «Гаятри».</li>
+      <li><strong>Гарги спрашивает</strong> (गार्गी) — 5 карт диспута при дворе Джанаки: «Нить Эфира», «Гарги Вачакнави» и «Нага-Страж».</li>
+    </ol>
+
+    <div class="art-grid-4" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <figure><img src="../img/ccg/pack_naciketa.webp" alt="Пак Вопрос Начикетаса" width="256" height="256" loading="lazy"><figcaption>Начикетас</figcaption></figure>
+      <figure><img src="../img/ccg/pack_ratha.webp" alt="Пак Колесница" width="256" height="256" loading="lazy"><figcaption>Колесница</figcaption></figure>
+      <figure><img src="../img/ccg/pack_tattvam.webp" alt="Пак Ты есть То" width="256" height="256" loading="lazy"><figcaption>Ты есть То</figcaption></figure>
+      <figure><img src="../img/ccg/pack_neti.webp" alt="Пак Не это, не это" width="256" height="256" loading="lazy"><figcaption>Нети, нети</figcaption></figure>
+      <figure><img src="../img/ccg/pack_gargi.webp" alt="Пак Гарги спрашивает" width="256" height="256" loading="lazy"><figcaption>Гарги</figcaption></figure>
+    </div>
+
+    <h2>Большая колода на 24+ карты и 30-карточный максимум</h2>
+    <p>В основе набора лежит стартовая колода на 24 карты с выверенной кривой маны от 1 до 7. По мере прохождения 5 гхатов Упанишад игрок пробуждает 5 именных Сутр и доводит полную коллекционную колоду до 30 карт.</p>
+
+    <div class="status-grid">
+      <div class="status-box">
+        <h3>Что уже сделано</h3>
+        <ul>
+          <li>Интерактивное Святилище для эпохи Упанишад с артефактами.</li>
+          <li>5 уникальных иллюстраций паков и 24+ сбалансированных карт.</li>
+          <li>Автоматическая разблокировка карт за победы на гхатах.</li>
+        </ul>
+      </div>
+      <div class="status-box">
+        <h3>Что делается сейчас</h3>
+        <ul>
+          <li>Анимация вскрытия бустеров с разлётом золотых искр.</li>
+          <li>Проектирование святилищ для эпох «Будда, джайны, чарвака» и «Эпос и Гита».</li>
+          <li>Добавление редких карт-артефактов с перекрёстными синергиями.</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="article-nav" aria-label="Навигация по статьям">
+      <a class="btn s" href="./">← Все статьи девлога</a>
+      <a class="btn p" href="mtg-cards-and-frames.html">Далее: карты MTG и 5 рамок →</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · санскрит и мысль Индии<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../index.html">Главная</a>
+      <a href="./">Девлог</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

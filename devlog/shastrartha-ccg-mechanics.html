@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Механика Шастрартхи: зоны, стек LIFO, Даршаны, Праманы и 3D-осмотр — Девлог Sutra</title>
+<meta name="description" content="Детальный разбор движка ККИ Sutra: зоны колоды, руки, стола и Бардо, стек эффектов LIFO, 3 Даршаны, альтернативная победа через 3 Праманы и 3D-осмотр карт.">
+<link rel="canonical" href="https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html">
+<meta property="og:title" content="Механика Шастрартхи: зоны, стек LIFO, Даршаны и 3D-осмотр — Девлог Sutra">
+<meta property="og:description" content="Как устроены правила ККИ Sutra: 24 HP, мана 1→8, зоны Бардо и Лимбо, стек LIFO, победа через 3 Праманы и 3D-коробка колоды.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/ccg_duel.webp">
+<meta property="article:published_time" content="2026-12-01T12:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, геймдизайн, ККИ, Шастрартха">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Механика Шастрартхи: зоны, стек LIFO, Даршаны, Праманы и 3D-осмотр",
+  "description": "Разбор движка ККИ Sutra: зоны, стек эффектов LIFO, 3 Даршаны, победа сбором 3 Праман и 3D-осмотр карт.",
+  "image": "https://sutra.doepic.ai/img/screens/ccg_duel.webp",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": "ru",
+  "mainEntityOfPage": "https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Девлог", "item": "https://sutra.doepic.ai/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "Механика Шастрартхи", "item": "https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Основная навигация">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../index.html#ccg">Карточная игра</a>
+      <a href="../index.html#screens">Экраны</a>
+      <a href="./" aria-current="page">Девлог</a>
+      <a href="../index.html#river">Река</a>
+      <a href="../index.html#download">Скачать</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../en/devlog/shastrartha-ccg-mechanics.html" onclick="try{localStorage.setItem('lang','en')}catch{}" aria-label="Switch to English">EN</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Девлог</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Механика Шастрартхи</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-12-01">1 декабря 2026</time>
+      <span class="badge">Геймдизайн · Движок</span>
+    </div>
+    <h1>Механика Шастрартхи: зоны, стек LIFO, Даршаны, Праманы и 3D-осмотр</h1>
+    <p class="lead">Как работает карточный движок Sutra: строгая модель 5 зон, стек эффектов LIFO, два способа победить в диспуте и интерактивная 3D-витрина колоды.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>Шастрартха — философский диспут как карточная дуэль</h2>
+    <p>В древней Индии <em>шастрартхой</em> называли публичный диспут учёных, где победа достигалась не силой, а точностью аргумента и опорой на достоверные источники знания. Мы перенесли эту структуру в чистый движок <code>ccg_engine.dart</code>.</p>
+    <p>Каждый участник начинает партию с <strong>24 HP</strong> (ясностью ума) и растущей маной от <strong>1 до 8</strong>. На столе разыгрываются существа и заклинания, а сама партия может завершиться двумя путями: классическим снижением HP оппонента до нуля или сбором всех <strong>3 Праман Просветления</strong>.</p>
+
+    <div class="shot-pair">
+      <figure class="shot">
+        <img src="../img/screens/ccg_duel.webp" alt="Игровой стол ККИ-дуэли Шастрартха в Sutra" width="430" height="930" fetchpriority="high">
+        <figcaption>Дуэль на доске: существа, мана, ключевые слова и индикаторы Праман.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screens/deck_3d.webp" alt="Интерактивная 3D-коробка колоды Упанишад и список карт" width="430" height="930">
+        <figcaption>3D-осмотр колоды «Тайна Леса»: можно вращать коробку и изучать баланс кривой маны.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Пять зон и стек эффектов LIFO</h2>
+    <p>Чтобы избежать скрытых багов состояния, каждая карта в движке (<code>CardInstance</code>) в любой момент времени находится ровно в одной из пяти зон (<code>CardZone</code>):</p>
+    <ul>
+      <li><code>deck</code> — колода (при истощении срабатывает усталость <code>fatigue</code>).</li>
+      <li><code>hand</code> — рука игрока или оппонента.</li>
+      <li><code>limbo</code> — промежуточная зона разыгрывания заклинания и выбора цели.</li>
+      <li><code>board</code> — активный стол существ с ключевыми словами (<code>taunt</code>, <code>charge</code>, <code>divineShield</code>, <code>lifesteal</code>, <code>battlecry</code>, <code>deathrattle</code>).</li>
+      <li><code>bardo</code> — мир Бардо, куда уходят побеждённые существа и отыгранные карты.</li>
+    </ul>
+    <p>Все боевые кличи, предсмертные эффекты и заклинания проходят через <strong>стек эффектов LIFO</strong> (<code>StackItem</code>), что позволяет предсказуемо разрешать цепочки взаимодействий вроде «Клич наносит урон → срабатывает Уход в Бардо → добор карты».</p>
+
+    <h2>Три Даршаны и три Праманы</h2>
+    <p>Каждая карта принадлежит одной из трёх философских школ — <strong>Даршан</strong>: <code>Веданта</code>, <code>Санкхья</code> или <code>Ньяя</code>. А особые карты-прозрения даруют одну из трёх <strong>Праман</strong> (источников достоверного знания):</p>
+    <ol>
+      <li><strong>Пратьякша</strong> (प्रत्यक्ष) — непосредственное восприятие.</li>
+      <li><strong>Анумана</strong> (अनुमान) — логический вывод (например, дым на горе → огонь).</li>
+      <li><strong>Шабда</strong> (शब्द) — авторитетное слово / свидетельство текста.</li>
+    </ol>
+    <p>Если игрок за одну партию собирает все три Праманы, срабатывает альтернативная победа <strong>«Просветление»</strong> — даже если у оппонента ещё осталось много здоровья.</p>
+
+    <h2>3D-осмотр карт и комментарий попугая Шуки</h2>
+    <p>Долгое нажатие или тап по любой карте — включая карты противника прямо во время его хода — открывает крупный 3D-просмотр. Здесь можно рассмотреть арт «Ожившей миниатюры», прочитать философскую справку (<code>philosophy</code>) из первоисточника и услышать живой комментарий попугая Шуки (<code>shukaComment</code>).</p>
+
+    <div class="status-grid">
+      <div class="status-box">
+        <h3>Что уже сделано</h3>
+        <ul>
+          <li>Полный движок <code>ccg_engine.dart</code> с 5 зонами и LIFO-стеком.</li>
+          <li>Альтернативная победа через 3 Праманы.</li>
+          <li>3D-витрина колоды <code>CcgDeckShowcaseScreen</code> и 3D-осмотр любой карты.</li>
+        </ul>
+      </div>
+      <div class="status-box">
+        <h3>Что делается сейчас</h3>
+        <ul>
+          <li>Углубление эвристики ИИ, чтобы боссы целенаправленно мешали сбору 3-й Праманы.</li>
+          <li>Визуальный лог событий диспута (<code>CcgEventLog</code>) прямо на краю стола.</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="article-nav" aria-label="Навигация по статьям">
+      <a class="btn s" href="mtg-cards-and-frames.html">← Карты MTG и 5 рамок</a>
+      <a class="btn p" href="from-four-probes-to-ccg.html">Далее: от 4 проб к ККИ →</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · санскрит и мысль Индии<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../index.html">Главная</a>
+      <a href="./">Девлог</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

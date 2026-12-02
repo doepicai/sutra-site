@@ -49,8 +49,33 @@ h1 em{font-style:normal;color:var(--goldl)}
 .btn.s{color:var(--goldl)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;font-size:14px;color:var(--muted)}
-.arch{justify-self:center;width:min(100%,380px);border-radius:200px 200px 22px 22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 8px rgba(224,169,62,.14),0 30px 70px rgba(0,0,0,.55)}
-.arch img{width:100%;height:auto}
+.arch{justify-self:center;width:min(100%,410px);position:relative;padding:24px 16px 18px;border-radius:200px 200px 26px 26px;overflow:hidden;border:3px solid var(--gold);background:linear-gradient(180deg,rgba(23,16,31,.45),rgba(23,16,31,.92)),url(img/bg_welcome.webp) center/cover;box-shadow:0 0 0 8px rgba(224,169,62,.14),0 30px 70px rgba(0,0,0,.55)}
+.fan{display:flex;justify-content:center;align-items:flex-end;margin:26px 0 14px;perspective:900px}
+.mcard{width:128px;aspect-ratio:300/536;position:relative;border-radius:10px;overflow:hidden;background:url(img/ccg/ccg_frame_1.webp) center/cover;box-shadow:0 16px 34px rgba(0,0,0,.72);border:1.5px solid var(--gold);transition:transform .25s ease,box-shadow .25s ease;flex:none}
+.mcard:nth-child(1){transform:rotate(-9deg) translateX(18px) translateY(8px);z-index:1}
+.mcard:nth-child(2){transform:scale(1.08);z-index:3;border-color:var(--goldl);box-shadow:0 22px 44px rgba(0,0,0,.85),0 0 22px rgba(246,212,136,.32)}
+.mcard:nth-child(3){transform:rotate(9deg) translateX(-18px) translateY(8px);z-index:2}
+.mcard:hover{transform:translateY(-10px) scale(1.12);z-index:5}
+.mcard-in{position:absolute;inset:4.5% 5.5%;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--gold)}
+.mcard-hd{display:flex;align-items:center;justify-content:space-between;padding:3px 5px;background:#0e1e38;color:var(--goldl);font:800 9.5px/1.1 "Segoe UI",sans-serif;border-bottom:1px solid var(--gold)}
+.mcard-cost{display:inline-flex;align-items:center;gap:2px;background:#091222;border:1px solid var(--goldl);border-radius:8px;padding:1px 4px}
+.mcard-cost img{height:10px;width:auto}
+.mcard-art{flex:1;background-size:cover;background-position:top center;border-bottom:1px solid var(--gold)}
+.mcard-tp{background:#0e1e38;color:#d6c9a8;font:700 7.5px/1.2 "Segoe UI",sans-serif;padding:2px 5px;border-bottom:1px solid rgba(224,169,62,.5)}
+.mcard-tx{background:#f3e8d0;color:#23170e;font:700 8px/1.18 "Segoe UI",sans-serif;padding:4px 5px 12px;min-height:38px}
+.mcard-st{position:absolute;bottom:3px;left:4px;right:4px;display:flex;justify-content:space-between;pointer-events:none}
+.mcard-st span{display:inline-flex;align-items:center;gap:2px;border-radius:7px;padding:1px 5px;border:1px solid var(--goldl);background:#3a1409}
+.mcard-st span:last-child{background:#0f2d1e}
+.mcard-st img{height:10px;width:auto}
+.hero-packs{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:6px;border-top:1px solid rgba(224,169,62,.28)}
+.hero-packs img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.65))}
+.hero-packs div{text-align:left;font-size:12.5px;color:var(--muted);line-height:1.3}
+.hero-packs b{display:block;color:var(--goldl);font-size:13.5px}
+.pack-stage{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:10px}
+.pack-btn{background:none;border:0;padding:6px;transition:transform .2s}
+.pack-btn:hover{transform:scale(1.06)}
+.pack-btn img{width:136px;height:136px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(224,169,62,.35))}
+.pack-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:26px;padding-bottom:6px}
 .stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .stat b{display:block;font:700 34px var(--serif);color:var(--goldl)}
@@ -153,7 +178,7 @@ footer a{margin:0 8px;display:inline-block}
     <div class="cta"><a class="btn p" href="#download" data-t="dl_btn"></a><a class="btn s" href="#try" data-t="try_btn"></a></div>
     <div class="chips" id="chips"></div>
   </div>
-  <div class="arch"><img src="img/bg_welcome.webp" alt="" width="768" height="1376" fetchpriority="high"></div>
+  <div class="arch" id="hero-ccg"></div>
 </div></header>
 
 <main>
@@ -246,7 +271,7 @@ const I={
 ru:{n_ccg:"Карточная игра",n_screens:"Экраны",n_devlog:"Девлог",n_river:"Река",n_dl:"Скачать",
  h1:"<em>Карточная игра</em> по философии Индии и санскриту",
  lead:"Коллекционная карточная игра (ККИ) в стиле «Ожившей миниатюры»: большая колода Упанишад на 24+ карты, тематические паки рассказов, 3D-осмотр карт, живые диорамы и санскрит.",
- dl_btn:"Скачать",try_btn:"Пробы дизайна",chips:["ККИ-дуэли Шастрартха","5 паков Упанишад","Работает офлайн","Android и Windows"],
+ dl_btn:"Скачать",try_btn:"Вскрыть пак",chips:["ККИ-дуэли Шастрартха","5 паков Упанишад","Работает офлайн","Android и Windows"],
  stats:[[24,"карт в колоде Упанишад"],[5,"паков рассказов"],[C.topics,"тем на реке"],[C.words,"слов санскрита"]],
  k_ccg:"ККИ · Шастрартха",ccg_h:"Коллекционная карточная игра",ccg_p:"Проходите главы Упанишад через святилище истории, вскрывайте тематические паки рассказов и побеждайте мудрецов в дуэлях — снижением HP или сбором 3 Праман Просветления.",
  k_devlog:"Дневник разработки",devlog_h:"Блог разработчика (Devlog)",devlog_p:"Хроника того, как Sutra превращается в полноценную коллекционную карточную игру.",
@@ -259,8 +284,8 @@ ru:{n_ccg:"Карточная игра",n_screens:"Экраны",n_devlog:"Де�
  k_feat:"Как это устроено",feat_h:"Понять руками",feat_p:"В каждой теме две пряди: «Слово» и «Мысль». Когда пройдены обе, они связываются в узел.",
  feats:[["Живые диорамы","У темы своя сцена: бросить соль в воду, обуздать колесницу, прясть ровную нить. Сначала действие, потом возражение и объяснение из того, что вы сделали."],["Театр","Спектакли с декорациями, героями и музыкой: Начикетас у Смерти, уход Сиддхартхи, диспуты в Наланде."],["Слово","Новые слова с пали и хинди, письмо деванагари чернилами, кузница сандхи и мантра на воде."],["Бардо","Мир без смерти: забытые слова не пропадают, а ждут повторения и возвращаются."],["Гость у костра","Мыслитель из другой традиции садится рядом, и вы решаете, сходятся они или спорят."],["Зеркало","Ваше имя деванагари, ваша нить из пройденного и «Какой ты философ»: этим можно поделиться."]],
  k_try:"Прямо здесь",try_h:"Попробуйте за минуту",try_p:"Три маленьких отрывка того, что ждёт в приложении.",
- tabs:{lamp:"Верёвка и лампа",forge:"Кузница сандхи",words:"Услышать слова"},
- lamp_h:"Что лежит в тёмной комнате?",lamp_p:"Ведите лампу пальцем или мышью.",lamp_a:"Сначала: <b>змея!</b>",lamp_b:"Это <b>верёвка</b> (रज्जु, rajju). Змея исчезла, а прогонять было некого. Так веданта объясняет ошибку: не вещь меняется, а знание о ней.",
+ tabs:{pack:"Вскрыть пак",forge:"Кузница сандхи",words:"Услышать слова"},
+ pack_h:"Пак «Вопрос Начикетаса»",pack_p:"Нажмите на ларец, чтобы увидеть 3 из 5 карт этого рассказа.",pack_btn:"Вскрыть ларец",pack_again:"Открыть другой пак",
  forge_h:"Что получится, когда звуки встретятся?",forge_p:"Выберите звук на стыке.",forge_no:"Форма не подошла, металл треснул. Попробуйте другую.",forge_next:"Следующий слиток",
  words_h:"Слова из «Лесных учений»",words_p:"Нажмите на слово. Голос синтезированный, хинди.",
  k_screens:"Приложение",screens_h:"Как это выглядит",screens_p:"Снимки собраны из самого приложения. Интерфейс есть и на английском.",
@@ -290,8 +315,8 @@ en:{n_ccg:"Card Game",n_screens:"Screens",n_devlog:"Devlog",n_river:"River",n_dl
  k_feat:"How it works",feat_h:"Understand by doing",feat_p:"Every topic has two strands, Word and Thought. Finish both and they tie into a knot.",
  feats:[["Living dioramas","Each topic has its own scene: drop salt into water, rein in a chariot, spin an even thread. First you act, then comes an objection and an explanation drawn from what you did."],["Theater","Plays with sets, characters and music: Nachiketas before Death, Siddhartha leaving home, debates at Nalanda."],["The word","New words with Pali and Hindi, Devanagari in ink, a sandhi forge and a mantra on water."],["Bardo","A world without death: forgotten words are not lost, they wait to be reviewed and come back."],["Guest by the fire","A thinker from another tradition sits down beside you, and you decide whether they agree or quarrel."],["Mirror","Your name in Devanagari, your thread of finished lessons and “Which philosopher are you”: ready to share."]],
  k_try:"Right here",try_h:"Try it in a minute",try_p:"Three small pieces of what waits in the app.",
- tabs:{lamp:"Rope and lamp",forge:"Sandhi forge",words:"Hear the words"},
- lamp_h:"What lies in the dark room?",lamp_p:"Move the lamp with a finger or the mouse.",lamp_a:"At first: <b>a snake!</b>",lamp_b:"It is a <b>rope</b> (रज्जु, rajju). The snake is gone, yet there was nothing to chase away. This is how Vedanta explains error: the thing does not change, our knowledge of it does.",
+ tabs:{pack:"Open a Pack",forge:"Sandhi forge",words:"Hear the words"},
+ pack_h:"Pack: Nachiketa’s Question",pack_p:"Tap the chest to preview 3 of the 5 cards from this story.",pack_btn:"Open Chest",pack_again:"Preview Another Pack",
  forge_h:"What happens when two sounds meet?",forge_p:"Pick the sound at the seam.",forge_no:"That mould does not fit, the metal cracked. Try another.",forge_next:"Next ingot",
  words_h:"Words from the Forest Teachings",words_p:"Tap a word. The voice is a synthetic Hindi one.",
  k_screens:"The app",screens_h:"How it looks",screens_p:"Screens rendered from the app itself, shown in Russian. The interface is also available in English.",
@@ -311,61 +336,32 @@ const el=(s,h)=>{$(s).innerHTML=h};
 const store={get:()=>{try{return localStorage.getItem("lang")}catch{return null}},set:v=>{try{localStorage.setItem("lang",v)}catch{}}};
 let L=new URLSearchParams(location.search).get("lang")||store.get()||(/^(ru|be|uk|kk|ky|tg)/i.test(navigator.language)?"ru":"en");
 if(L!=="en")L="ru";
-let demo="lamp",osTab=/Windows/.test(navigator.userAgent)?"windows":"android",release=null,ingot=0,heard=null,audio=null;
+let demo="pack",osTab=/Windows/.test(navigator.userAgent)?"windows":"android",release=null,ingot=0,heard=null,audio=null,packOpened=false,packIdx=0;
 
-/* Rope and lamp: the same coil is drawn twice, as a snake in the dark and as a rope under the light. */
-function coil(g,s,rope){
-  g.beginPath();
-  for(let i=0;i<=200;i++){
-    const k=i/200,a=k*Math.PI*4.3,r=s*(.30-.2*k);
-    const x=s*.5+Math.cos(a)*r*1.15,y=s*.62+Math.sin(a)*r*.55-k*s*.04;
-    i?g.lineTo(x,y):g.moveTo(x,y);
-  }
-  g.lineCap="round";g.lineJoin="round";
-  g.setLineDash([]);g.strokeStyle=rope?"#6e4a22":"#0f2a16";g.lineWidth=s*.052;g.stroke();
-  g.strokeStyle=rope?"#a97c3e":"#2f6b35";g.lineWidth=s*.038;g.stroke();
-  g.setLineDash(rope?[s*.012,s*.018]:[s*.004,s*.03]);
-  g.strokeStyle=rope?"#d2ad6c":"#9bbf4a";g.lineWidth=s*(rope?.022:.018);g.stroke();g.setLineDash([]);
-  const hx=s*.5+s*.30*1.15,hy=s*.62;
-  if(rope){
-    g.strokeStyle="#a97c3e";g.lineWidth=s*.008;
-    for(const d of[-.04,0,.04]){g.beginPath();g.moveTo(hx,hy);g.lineTo(hx+s*(.03+Math.abs(d)/3),hy-s*.07+d*s);g.stroke()}
-  }else{
-    g.fillStyle="#2f6b35";g.beginPath();g.ellipse(hx+s*.005,hy-s*.05,s*.04,s*.065,.25,0,7);g.fill();
-    g.fillStyle="#ffb020";for(const d of[-.017,.019]){g.beginPath();g.arc(hx+d*s,hy-s*.065,s*.008,0,7);g.fill()}
-    g.strokeStyle="#d8382a";g.lineWidth=s*.006;g.beginPath();g.moveTo(hx+s*.015,hy-s*.11);g.lineTo(hx+s*.03,hy-s*.15);g.lineTo(hx+s*.015,hy-s*.175);g.moveTo(hx+s*.03,hy-s*.15);g.lineTo(hx+s*.052,hy-s*.17);g.stroke();
-  }
+const CARD_SAMPLES=[
+ {cost:2,atk:1,hp:4,art:"ccg_art_naga.webp",ru:["Нага-Страж","Существо · Санкхья","Страж. Прикрывает других существ и героя."],en:["Naga Guardian","Creature · Sankhya","Taunt. Protects allies & hero."]},
+ {cost:5,atk:4,hp:5,art:"ccg_art_yama.webp",ru:["Аватара Ямы","Существо · Веданта","Страж. Карма: при гибели берёт 1 карту."],en:["Avatar of Yama","Creature · Vedanta","Taunt. Deathrattle: Draw 1 card."]},
+ {cost:3,atk:4,hp:2,art:"ccg_art_garuda.webp",ru:["Гаруда","Существо · Санкхья","Рывок. Атакует в ход призыва."],en:["Garuda","Creature · Sankhya","Charge. Attacks immediately."]}
+];
+function cardHtml(c){
+ const [nm,tp,tx]=c[L];
+ return `<div class="mcard"><div class="mcard-in"><div class="mcard-hd"><span>${nm}</span><span class="mcard-cost"><img src="img/ccg/ccg_mana_bead.webp" alt=""><img src="img/ccg/digit_${c.cost}.webp" alt="${c.cost}"></span></div><div class="mcard-art" style="background-image:url(img/ccg/${c.art})"></div><div class="mcard-tp">${tp}</div><div class="mcard-tx">${tx}</div></div><div class="mcard-st"><span><img src="img/ccg/ccg_icon_atk.webp" alt=""><img src="img/ccg/digit_${c.atk}.webp" alt="${c.atk}"></span><span><img src="img/ccg/ccg_icon_hp.webp" alt=""><img src="img/ccg/digit_${c.hp}.webp" alt="${c.hp}"></span></div></div>`;
 }
-const bg=new Image(),flame=new Image();
-bg.src="img/bg_lamp.webp";flame.src="img/prop_lamp.webp";
-function startLamp(){
-  const c=$("#lamp"),g=c.getContext("2d");let p={x:.2,y:.2},seen=false;
-  const draw=()=>{
-    const s=c.width,x=p.x*s,y=p.y*s,r=s*.27;
-    const room=()=>{if(bg.complete&&bg.width)g.drawImage(bg,0,bg.height-bg.width*1.15,bg.width,bg.width,0,0,s,s)};
-    g.clearRect(0,0,s,s);room();g.fillStyle="rgba(8,5,14,.78)";g.fillRect(0,0,s,s);coil(g,s,false);
-    g.save();g.beginPath();g.arc(x,y,r,0,7);g.clip();room();coil(g,s,true);g.restore();
-    const glow=g.createRadialGradient(x,y,r*.2,x,y,r*1.15);
-    glow.addColorStop(0,"rgba(255,190,90,.14)");glow.addColorStop(1,"rgba(255,170,60,0)");
-    g.fillStyle=glow;g.fillRect(0,0,s,s);
-    if(flame.complete&&flame.width)g.drawImage(flame,x-s*.07,y+r*.42,s*.14,s*.14);
-  };
-  const move=e=>{
-    const b=c.getBoundingClientRect();
-    p={x:(e.clientX-b.left)/b.width,y:(e.clientY-b.top)/b.height};
-    if(!seen&&Math.hypot(p.x-.6,p.y-.6)<.2){seen=true;el("#lamp-out",I[L].lamp_b)}
-    draw();
-  };
-  c.addEventListener("pointermove",move);c.addEventListener("pointerdown",move);
-  bg.onload=flame.onload=draw;draw();
+function renderHeroCcg(){
+ const p0=PACKS[0],p1=PACKS[1];
+ el("#hero-ccg",`<div class="fan">${CARD_SAMPLES.map(cardHtml).join("")}</div><div class="hero-packs"><img src="img/ccg/${p0.img}" alt="${p0[L][0]}"><img src="img/ccg/${p1.img}" alt="${p1[L][0]}"><div><b>${L==="ru"?"Большая колода (24) + 5 паков":"24-Card Deck + 5 Story Packs"}</b>${L==="ru"?"Уникальные карты для каждой главы Упанишад":"Unique cards for every Upanishad chapter"}</div></div>`);
 }
 function renderDemo(){
   const t=I[L];
   el("#try-tabs",Object.entries(t.tabs).map(([k,v])=>`<button type="button" role="tab" aria-selected="${k===demo}" data-demo="${k}">${v}</button>`).join(""));
-  const head=`<h3>${t[demo+"_h"]}</h3><p>${t[demo+"_p"]}</p>`;
-  if(demo==="lamp"){
-    el("#stage",head+`<canvas id="lamp" width="720" height="720"></canvas><p class="out" id="lamp-out" aria-live="polite">${t.lamp_a}</p>`);
-    startLamp();
+  const p=PACKS[packIdx];
+  const head=demo==="pack"?`<h3>${p[L][0]}</h3><p>${t.pack_p}</p>`:`<h3>${t[demo+"_h"]}</h3><p>${t[demo+"_p"]}</p>`;
+  if(demo==="pack"){
+    if(!packOpened){
+      el("#stage",head+`<div class="pack-stage"><button type="button" class="pack-btn" data-open-pack><img src="img/ccg/${p.img}" alt="${p[L][0]}"></button><button type="button" class="btn p" data-open-pack>${t.pack_btn}</button></div>`);
+    }else{
+      el("#stage",head+`<div class="pack-stage"><div class="pack-cards">${CARD_SAMPLES.map(cardHtml).join("")}</div><button type="button" class="btn s" data-next-pack>${t.pack_again}</button></div>`);
+    }
   }else if(demo==="forge"){
     const f=DATA.forge[ingot];
     el("#stage",head+`<div class="fuse" lang="sa">${f.a} + ${f.b}</div><div class="molds">${f.molds.slice().sort().map(m=>`<button type="button" data-mold="${m}">${m}</button>`).join("")}</div><div class="out" id="forge-out" aria-live="polite"></div>`);
@@ -398,6 +394,7 @@ function render(){
   el("#feats",t.feats.map(([h,p])=>`<article class="feat"><h3>${h}</h3><p>${p}</p></article>`).join(""));
   el("#packs",PACKS.map(p=>`<article class="pack"><img src="img/ccg/${p.img}" alt="${p[L][0]}" loading="lazy"><small lang="sa">${p.sa}</small><h3>${p[L][0]}</h3><p>${p[L][1]}</p></article>`).join(""));
   el("#devlog-list",t.devlog.map(([date,tag,title,body])=>`<article class="dlog"><div class="dlog-meta"><span>${date}</span><span class="dlog-tag">${tag}</span></div><h3>${title}</h3><p>${body}</p></article>`).join(""));
+  renderHeroCcg();
   renderDemo();
   el("#rail",SCREENS.map(s=>`<figure><img src="img/screens/${s}.webp" alt="${t.shots[s]}" loading="lazy" width="430" height="930"><figcaption>${t.shots[s]}</figcaption></figure>`).join(""));
   el("#epochs",DATA.epochs.filter(e=>e.topics.length).map(e=>{
@@ -412,6 +409,8 @@ function render(){
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let b;
   if(b=q("[data-demo]")){demo=b.dataset.demo;renderDemo();$(`[data-demo="${demo}"]`).focus()}
+  else if(q("[data-open-pack]")){packOpened=true;renderDemo()}
+  else if(q("[data-next-pack]")){packOpened=false;packIdx=(packIdx+1)%PACKS.length;renderDemo()}
   else if(b=q("[data-mold]")){
     const f=DATA.forge[ingot];
     el("#forge-out",b.dataset.mold===f.sound?`<div class="fuse" lang="sa">${f.r}</div><p><b>${f.iast}</b>: ${f.m[L]}. ${f.rule[L]}.</p><div class="molds"><button type="button" data-next style="font:800 16px 'Segoe UI',sans-serif">${I[L].forge_next}</button></div>`:`<p>${I[L].forge_no}</p>`);

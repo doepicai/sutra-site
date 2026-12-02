@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>От 4 проб единой игры к ККИ-основе и живым диорамам — Девлог Sutra</title>
+<meta name="description" content="История выбора жанра для Sutra: тестирование 4 игровых проб (тактика, 2D-гхат, речная одиссея и ККИ) и объединение санскрита, театра и 8 эпох вокруг карточной игры.">
+<link rel="canonical" href="https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html">
+<meta property="og:title" content="От 4 проб единой игры к ККИ-основе и живым диорамам — Девлог Sutra">
+<meta property="og:description" content="Почему из четырёх играбельных прототипов мы выбрали коллекционную карточную игру и как она соединила живые диорамы, театр и санскрит.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/probes_hub.webp">
+<meta property="article:published_time" content="2026-11-30T15:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, прототипы, диорамы, санскрит">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "От 4 проб единой игры к ККИ-основе и живым диорамам",
+  "description": "История создания 4 играбельных прототипов Sutra и выбора ККИ-основы для объединения философии Индии, живых диорам, театра и санскрита.",
+  "image": "https://sutra.doepic.ai/img/screens/probes_hub.webp",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "ru",
+  "mainEntityOfPage": "https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/" },
+    { "@type": "ListItem", "position": 2, "name": "Девлог", "item": "https://sutra.doepic.ai/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "От 4 проб к ККИ", "item": "https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Основная навигация">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img class="mark" src="../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../index.html#ccg">Карточная игра</a>
+      <a href="../index.html#screens">Экраны</a>
+      <a href="./" aria-current="page">Девлог</a>
+      <a href="../index.html#river">Река</a>
+      <a href="../index.html#download">Скачать</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../en/devlog/from-four-probes-to-ccg.html" onclick="try{localStorage.setItem('lang','en')}catch{}" aria-label="Switch to English">EN</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      <a href="../index.html">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Девлог</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">От 4 проб к ККИ</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-11-30">30 ноября 2026</time>
+      <span class="badge">Прототипы · История</span>
+    </div>
+    <h1>От 4 проб единой игры к ККИ-основе и живым диорамам</h1>
+    <p class="lead">Прежде чем выбрать формат коллекционной карточной игры, мы собрали 4 полноценных прототипа в едином стиле. Рассказываем, что показало тестирование и как всё сложилось в единую систему.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>Четыре пробы: как найти правильный жанр для философии</h2>
+    <p>Когда в Sutra уже работали <strong>8 эпох</strong>, <strong>41 тема</strong>, <strong>247 слов санскрита</strong>, живые диорамы и 8 театральных спектаклей, стало ясно: проекту нужна единая игровая петля. Вместо гаданий на бумаге мы собрали специальный хаб <code>ProbesHubScreen</code> с четырьмя разными играбельными прототипами:</p>
+    <ol>
+      <li><strong>Проба 1 · Карточная RPG-дуэль</strong> — путь из 3 узлов с картами-диорамами (Лампа, Соль, Колесница), синергией 3 Гун и сборкой сандхи для критов.</li>
+      <li><strong>Проба 2 · 2D-приключение на гхате</strong> — прямое управление Начикетасом и Шукой по параллакс-двору со светом лампады и испытанием у Врат Ямы.</li>
+      <li><strong>Проба 3 · Речная одиссея на ладье-лотосе</strong> — кинетическое плавание по Реке Знания со сбором санскритских печатей и переключением стоек Гун.</li>
+      <li><strong>Проба 4 · ККИ-дуэль в духе MTG / Hearthstone</strong> — доска с растущей маной, существами, заклинаниями, Бардо и философскими диспутами.</li>
+    </ol>
+
+    <figure class="shot">
+      <img src="../img/screens/probes_hub.webp" alt="Хаб 4 игровых проб Sutra" width="430" height="930" fetchpriority="high">
+      <figcaption>Экран выбора 4 игровых проб внутри приложения — каждая проба полностью играбельна.</figcaption>
+    </figure>
+
+    <h2>Почему победила Проба 4 (ККИ)</h2>
+    <p>На тестах 2D-приключение и речная аркада оказались зрелищными, но плохо масштабировались на 41 тему: для каждой новой школы требовался отдельный уровень. А вот <strong>коллекционная карточная игра</strong> идеально легла на природу материала:</p>
+    <ul>
+      <li>Каждая философская идея, персонаж или притча естественно становится картой с артом и смыслом.</li>
+      <li>Изучение санскрита (сандхи, слова) и живые диорамы («Колесница разума», «Соль в воде», «Кузница сандхи») превратились в источники новых карт и паков.</li>
+      <li>Босс-диспуты (например, Чарвака, Нагарджуна или Яма) получили настоящую тактическую глубину.</li>
+    </ul>
+
+    <div class="shot-pair">
+      <figure class="shot">
+        <img src="../img/screens/river.webp" alt="Река тем Sutra от Упанишад до Нового времени" width="430" height="930" loading="lazy">
+        <figcaption>Река знания: 8 эпох от Вед и Упанишад до Нового времени.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../img/screens/forge.webp" alt="Кузница сандхи — интерактивная сборка санскритских слов" width="430" height="930" loading="lazy">
+        <figcaption>Кузница сандхи и живые диорамы теперь питают карточный прогресс.</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout">
+      <strong>Что дальше</strong>
+      <p>Все четыре пробы по-прежнему доступны в разделе «Пробы» как часть истории разработки, а основная дорога развития теперь ведёт через ККИ Шастрартху, Святилища эпох и коллекционные паки.</p>
+    </div>
+
+    <nav class="article-nav" aria-label="Навигация по статьям">
+      <a class="btn s" href="shastrartha-ccg-mechanics.html">← Механика Шастрартхи</a>
+      <a class="btn p" href="./">Вернуться в Девлог</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · санскрит и мысль Индии<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../index.html">Главная</a>
+      <a href="./">Девлог</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
