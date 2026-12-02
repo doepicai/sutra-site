@@ -79,6 +79,21 @@ h1 em{font-style:normal;color:var(--goldl)}
 .pack-btn:hover{transform:scale(1.06)}
 .pack-btn img{width:136px;height:136px;object-fit:contain;filter:drop-shadow(0 12px 24px rgba(224,169,62,.35))}
 .pack-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:6px}
+.mcard{cursor:pointer}
+.cmodal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:18px;background:rgba(0,0,0,.86);backdrop-filter:blur(4px)}
+.cmodal.on{display:grid}
+.cmodal-card{width:min(88vw,368px);aspect-ratio:300/536;position:relative;border-radius:18px;overflow:hidden;background:url(img/ccg/ccg_frame_1.webp) center/cover;border:2px solid var(--goldl);box-shadow:0 24px 60px rgba(0,0,0,.9),0 0 32px rgba(224,169,62,.35);transition:transform .12s ease-out;transform-style:preserve-3d;cursor:pointer}
+.cmodal-card .mcard-in{inset:4.2% 5%;border-radius:10px;border-width:1.5px}
+.cmodal-card .mcard-hd{padding:8px 12px;font-size:15px}
+.cmodal-card .mcard-cost{padding:3px 8px;border-radius:11px;gap:4px}
+.cmodal-card .mcard-cost img{height:16px}
+.cmodal-card .mcard-tp{padding:5px 12px;font-size:11.5px}
+.cmodal-card .mcard-tx{padding:10px 12px 26px;font-size:13px;line-height:1.3;flex:1;overflow-y:auto}
+.cmodal-lore{margin-top:9px;padding:8px 10px;border-radius:8px;background:rgba(216,194,153,.45);border:1px solid rgba(179,141,82,.55);font-size:11.5px;line-height:1.3;color:#3a2413;font-weight:600}
+.cmodal-shuka{margin-top:6px;font-style:italic;color:#5d4029;font-size:11px}
+.cmodal-card .mcard-st{bottom:7px;left:10px;right:10px}
+.cmodal-card .mcard-st span{padding:3px 9px;border-radius:12px;gap:4px;border-width:1.4px}
+.cmodal-card .mcard-st img{height:16px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding-top:26px;padding-bottom:6px}
 .stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
 .stat b{display:block;font:700 34px var(--serif);color:var(--goldl)}
@@ -249,6 +264,7 @@ footer a{margin:0 8px;display:inline-block}
 
 <footer><div class="wrap">Sutra · <span data-t="foot"></span><br><span style="display:inline-block;margin-top:8px"><a id="foot-devlog" href="devlog/" data-t="n_devlog"></a><a href="https://doepic.ai">doepic.ai</a><a href="https://aybben.doepic.ai">AybBen</a><a href="https://lanthro.doepic.ai">Lanthro</a><a href="https://mythkey.doepic.ai">MythKey</a><a href="#top" data-t="up"></a></span></div></footer>
 
+<div class="cmodal" id="cmodal" role="dialog" aria-modal="true"></div>
 <script src="data.js"></script>
 <script>
 const REPO="doepicai/sutra-site";
@@ -337,17 +353,36 @@ if(L!=="en")L="ru";
 let demo="pack",osTab=/Windows/.test(navigator.userAgent)?"windows":"android",release=null,ingot=0,heard=null,audio=null,packOpened=false,packIdx=0;
 
 const CARD_SAMPLES=[
- {cost:2,atk:1,hp:4,art:"ccg_art_naga.webp",ru:["Нага-Страж","Существо · Санкхья","Страж. Прикрывает других существ и героя."],en:["Naga Guardian","Creature · Sankhya","Taunt. Protects allies & hero."]},
- {cost:5,atk:4,hp:5,art:"ccg_art_yama.webp",ru:["Аватара Ямы","Существо · Веданта","Страж. Карма: при гибели берёт 1 карту."],en:["Avatar of Yama","Creature · Vedanta","Taunt. Deathrattle: Draw 1 card."]},
- {cost:3,atk:4,hp:2,art:"ccg_art_garuda.webp",ru:["Гаруда","Существо · Санкхья","Рывок. Атакует в ход призыва."],en:["Garuda","Creature · Sankhya","Charge. Attacks immediately."]}
+ {cost:2,atk:1,hp:4,sa:"नाग",art:"ccg_art_naga.webp",
+  ru:["Нага-Страж","Существо · Санкхья","Страж. Прикрывает других существ и героя.","Пратьякша (प्रत्यक्ष) — прямое восприятие. В Санкхье и Ньяе знание начинается с ясного созерцания без искажений ума.","Шука: «Нага хранит порог внимания — пока он на страже, иллюзия не пройдёт к сердцу»."],
+  en:["Naga Guardian","Creature · Sankhya","Taunt. Protects allies & hero.","Pratyaksha — direct perception. In Sankhya & Nyaya, knowledge begins with clear, undistorted observation.","Shuka: “The Naga guards the threshold of attention — while it stands, illusion cannot reach the heart.”"]},
+ {cost:5,atk:4,hp:5,sa:"यम",art:"ccg_art_yama.webp",
+  ru:["Аватара Ямы","Существо · Веданта","Страж. Карма: при гибели берёт 1 карту.","Яма (यम) — владыка Дхармы и времени из Катха-Упанишады. Он открывает Начикетасу тайну бессмертного Атмана.","Шука: «Даже уходя в Бардо, Яма оставляет нить нового знания»."],
+  en:["Avatar of Yama","Creature · Vedanta","Taunt. Deathrattle: Draw 1 card.","Yama — Lord of Dharma and time from the Katha Upanishad, who reveals the secret of the immortal Atman.","Shuka: “Even passing into Bardo, Yama leaves a thread of new knowledge.”"]},
+ {cost:3,atk:4,hp:2,sa:"गरुड",art:"ccg_art_garuda.webp",
+  ru:["Гаруда","Существо · Санкхья","Рывок. Атакует в ход призыва.","Гаруда — солнечная птица Вед, чьи крылья рассекают сомнения быстрее ветра и молнии.","Шука: «Пока соперник строит планы, Гаруда уже наносит удар!»"],
+  en:["Garuda","Creature · Sankhya","Charge. Attacks immediately.","Garuda — solar bird of the Vedas whose wings cut through doubt faster than wind and lightning.","Shuka: “While the opponent plots, Garuda already strikes!”"]}
 ];
-function cardHtml(c){
- const [nm,tp,tx]=c[L];
- return `<div class="mcard"><div class="mcard-in"><div class="mcard-hd"><span>${nm}</span><span class="mcard-cost"><img src="img/ccg/ccg_mana_bead.webp" alt=""><img src="img/ccg/digit_${c.cost}.webp" alt="${c.cost}"></span></div><div class="mcard-art" style="background-image:url(img/ccg/${c.art})"></div><div class="mcard-tp">${tp}</div><div class="mcard-tx">${tx}</div></div><div class="mcard-st"><span><img src="img/ccg/ccg_icon_atk.webp" alt=""><img src="img/ccg/digit_${c.atk}.webp" alt="${c.atk}"></span><span><img src="img/ccg/ccg_icon_hp.webp" alt=""><img src="img/ccg/digit_${c.hp}.webp" alt="${c.hp}"></span></div></div>`;
+function cardHtml(c,idx,detailed){
+ const [nm,tp,tx,phil,shuka]=c[L];
+ const lore=detailed&&phil?`<div class="cmodal-lore">${phil}${shuka?`<div class="cmodal-shuka">${shuka}</div>`:""}</div>`:"";
+ return `<div class="${detailed?"cmodal-card":"mcard"}" ${detailed?"id=\"cmodal-card\"":`data-card="${idx}"`}><div class="mcard-in"><div class="mcard-hd"><span>${nm}</span><span class="mcard-cost"><img src="img/ccg/ccg_mana_bead.webp" alt=""><img src="img/ccg/digit_${c.cost}.webp" alt="${c.cost}"></span></div><div class="mcard-art" style="background-image:url(img/ccg/${c.art})"></div><div class="mcard-tp">${tp} · ${c.sa}</div><div class="mcard-tx">${tx}${lore}</div></div><div class="mcard-st"><span><img src="img/ccg/ccg_icon_atk.webp" alt=""><img src="img/ccg/digit_${c.atk}.webp" alt="${c.atk}"></span><span><img src="img/ccg/ccg_icon_hp.webp" alt=""><img src="img/ccg/digit_${c.hp}.webp" alt="${c.hp}"></span></div></div>`;
+}
+function openCardModal(idx){
+ const m=$("#cmodal");
+ m.innerHTML=cardHtml(CARD_SAMPLES[idx],idx,true);
+ m.classList.add("on");
+ const card=$("#cmodal-card");
+ card.onpointermove=e=>{
+  const r=card.getBoundingClientRect();
+  const rx=((e.clientY-r.top)/r.height-.5)*-16,ry=((e.clientX-r.left)/r.width-.5)*16;
+  card.style.transform=`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+ };
+ card.onpointerleave=()=>card.style.transform="";
 }
 function renderHeroCcg(){
  const p0=PACKS[0],p1=PACKS[1];
- el("#hero-ccg",`<div class="fan">${CARD_SAMPLES.map(cardHtml).join("")}</div><div class="hero-packs"><img src="img/ccg/${p0.img}" alt="${p0[L][0]}"><img src="img/ccg/${p1.img}" alt="${p1[L][0]}"><div><b>${L==="ru"?"Большая колода (24) + 5 паков":"24-Card Deck + 5 Story Packs"}</b>${L==="ru"?"Уникальные карты для каждой главы Упанишад":"Unique cards for every Upanishad chapter"}</div></div>`);
+ el("#hero-ccg",`<div class="fan">${CARD_SAMPLES.map((c,i)=>cardHtml(c,i,false)).join("")}</div><div class="hero-packs"><img src="img/ccg/${p0.img}" alt="${p0[L][0]}"><img src="img/ccg/${p1.img}" alt="${p1[L][0]}"><div><b>${L==="ru"?"Большая колода (24) + 5 паков":"24-Card Deck + 5 Story Packs"}</b>${L==="ru"?"Уникальные карты для каждой главы Упанишад":"Unique cards for every Upanishad chapter"}</div></div>`);
 }
 function renderDemo(){
   const t=I[L];
@@ -358,7 +393,7 @@ function renderDemo(){
     if(!packOpened){
       el("#stage",head+`<div class="pack-stage"><button type="button" class="pack-btn" data-open-pack><img src="img/ccg/${p.img}" alt="${p[L][0]}"></button><button type="button" class="btn p" data-open-pack>${t.pack_btn}</button></div>`);
     }else{
-      el("#stage",head+`<div class="pack-stage"><div class="pack-cards">${CARD_SAMPLES.map(cardHtml).join("")}</div><button type="button" class="btn s" data-next-pack>${t.pack_again}</button></div>`);
+      el("#stage",head+`<div class="pack-stage"><div class="pack-cards">${CARD_SAMPLES.map((c,i)=>cardHtml(c,i,false)).join("")}</div><button type="button" class="btn s" data-next-pack>${t.pack_again}</button></div>`);
     }
   }else if(demo==="forge"){
     const f=DATA.forge[ingot];
@@ -408,6 +443,8 @@ function render(){
 document.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);let b;
   if(b=q("[data-demo]")){demo=b.dataset.demo;renderDemo();$(`[data-demo="${demo}"]`).focus()}
+  else if(b=q("[data-card]")){openCardModal(+b.dataset.card)}
+  else if(q("#cmodal")){$("#cmodal").classList.remove("on")}
   else if(q("[data-open-pack]")){packOpened=true;renderDemo()}
   else if(q("[data-next-pack]")){packOpened=false;packIdx=(packIdx+1)%PACKS.length;renderDemo()}
   else if(b=q("[data-mold]")){
