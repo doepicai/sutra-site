@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sutra: санскрит и мысль Индии · Sanskrit and the thought of India</title>
-<meta name="description" content="Sutra: река из тем от Упанишад до Амбедкара, живые диорамы, спектакли и санскрит с пали и хинди. Android и Windows, на русском и английском.">
+<title>Sutra: коллекционная карточная игра и философия Индии · CCG & Thought of India</title>
+<meta name="description" content="Sutra: коллекционная карточная игра (ККИ) в стиле индийской миниатюры. Большая колода Упанишад, паки рассказов, 3D-осмотр карт, живые диорамы и санскрит. Android и Windows.">
 <link rel="canonical" href="https://sutra.doepic.ai/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sutra.doepic.ai/">
@@ -114,17 +114,31 @@ details p{color:var(--muted);padding-bottom:15px}
 .addr{display:flex;align-items:center;gap:10px;margin-top:6px}
 .addr code{flex:1;min-width:0;word-break:break-all;font-size:14px}
 .addr button{background:var(--plum);border:1px solid var(--gold);border-radius:10px;padding:4px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:22px}
+.pack{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:18px;padding:16px;text-align:center}
+.pack img{width:104px;height:104px;object-fit:contain;margin:0 auto 10px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.55))}
+.pack h3{font:700 17px var(--serif);color:var(--goldl);margin-bottom:4px}
+.pack small{display:block;color:var(--saffron);font-weight:700;font-size:12px;margin-bottom:6px}
+.pack p{font-size:13.5px;color:var(--muted);line-height:1.4}
+.card-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:780px;margin:26px auto 0}
+.card-strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;border:2px solid var(--gold);box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.devlog{display:grid;gap:14px;max-width:880px;margin:0 auto}
+.dlog{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:18px;padding:18px 20px}
+.dlog-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;font-size:13px;color:var(--saffron);font-weight:800}
+.dlog-tag{background:var(--plum);border:1px solid var(--line);border-radius:99px;padding:2px 10px;color:var(--goldl);font-size:12px}
+.dlog h3{font:700 20px var(--serif);color:var(--cream);margin-bottom:6px}
+.dlog p{color:var(--muted);font-size:15px}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:15px}
 footer a{margin:0 8px;display:inline-block}
 @media(max-width:900px){.menu{display:none}.soc{margin-left:auto}.hero{grid-template-columns:1fr;text-align:center}.cta,.chips{justify-content:center}.lead{margin:0 auto}.feats,.steps{grid-template-columns:1fr}.arch{width:min(80%,320px)}}
-@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.epoch{grid-template-columns:1fr}.epoch .art{height:110px;min-height:0}.soc{gap:9px}nav .wrap{gap:9px;padding:0 12px}.brand{gap:7px}.brand .mark{width:46px;height:46px}.brand .word-mark{height:44px}.lang{padding:3px 9px}}@media(max-width:360px){.brand .word-mark{height:34px}.brand .mark{width:38px;height:38px}.soc{gap:7px}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.card-strip{grid-template-columns:repeat(2,1fr)}.dl{grid-template-columns:1fr}.epoch{grid-template-columns:1fr}.epoch .art{height:110px;min-height:0}.soc{gap:9px}nav .wrap{gap:9px;padding:0 12px}.brand{gap:7px}.brand .mark{width:46px;height:46px}.brand .word-mark{height:44px}.lang{padding:3px 9px}}@media(max-width:360px){.brand .word-mark{height:34px}.brand .mark{width:38px;height:38px}.soc{gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="brand" href="#top"><img class="mark" src="img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="img/wordmark.webp" alt="Sutra"></a>
-  <div class="menu"><a href="#try" data-t="n_try"></a><a href="#screens" data-t="n_screens"></a><a href="#river" data-t="n_river"></a><a href="#download" data-t="n_dl"></a><a href="#faq" data-t="n_faq"></a></div>
+  <div class="menu"><a href="#ccg" data-t="n_ccg"></a><a href="#screens" data-t="n_screens"></a><a href="#devlog" data-t="n_devlog"></a><a href="#river" data-t="n_river"></a><a href="#download" data-t="n_dl"></a></div>
   <div class="soc"><a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
     <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.800 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5z"/></svg></a>
     <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.600c0-1.300 0-3-1.800-3s-2.100 1.400-2.100 2.900v5.700H9.300V9h3.400v1.600h.1c.5-.9 1.600-1.800 3.400-1.800 3.600 0 4.300 2.400 4.300 5.500v6.100zM5.300 7.400a2.100 2.100 0 1 1 0-4.200 2.100 2.100 0 0 1 0 4.200zM7.100 20.400H3.600V9h3.500v11.400zM22.200 0H1.800C.8 0 0 .8 0 1.700v20.600c0 .9.8 1.700 1.800 1.700h20.400c1 0 1.800-.8 1.800-1.700V1.700C24 .8 23.200 0 22.200 0z"/></svg></a></div>
@@ -148,6 +162,17 @@ footer a{margin:0 8px;display:inline-block}
 <section><div class="wrap">
   <p class="kicker" data-t="k_feat"></p><h2 data-t="feat_h"></h2><p class="sub" data-t="feat_p"></p>
   <div class="feats" id="feats"></div>
+</div></section>
+
+<section id="ccg"><div class="wrap">
+  <p class="kicker" data-t="k_ccg"></p><h2 data-t="ccg_h"></h2><p class="sub" data-t="ccg_p"></p>
+  <div class="packs" id="packs"></div>
+  <div class="card-strip">
+    <img src="img/ccg/ccg_art_yama.webp" alt="Avatar of Yama" loading="lazy">
+    <img src="img/ccg/ccg_art_naga.webp" alt="Naga Guardian" loading="lazy">
+    <img src="img/ccg/ccg_art_garuda.webp" alt="Garuda" loading="lazy">
+    <img src="img/ccg/ccg_art_disciple.webp" alt="Nachiketa" loading="lazy">
+  </div>
 </div></section>
 
 <section class="band" id="try"><div class="wrap">
@@ -179,6 +204,11 @@ footer a{margin:0 8px;display:inline-block}
   <div class="steps" id="steps"></div>
 </div></section>
 
+<section class="band" id="devlog"><div class="wrap">
+  <p class="kicker" data-t="k_devlog"></p><h2 data-t="devlog_h"></h2><p class="sub" data-t="devlog_p"></p>
+  <div class="devlog" id="devlog-list"></div>
+</div></section>
+
 <section id="faq"><div class="wrap">
   <p class="kicker" data-t="k_faq"></p><h2 data-t="faq_h"></h2>
   <div id="qa"></div>
@@ -203,14 +233,29 @@ const OS=[
  {id:"android",name:"Android",file:"Sutra-android.apk",req:"Android 5+ · APK"},
  {id:"windows",name:"Windows",file:"Sutra-windows-x64.zip",req:"Windows 10/11 · x64"}
 ];
-const SCREENS=["river","topic","words","forge","play","chariot","salt","wheel","elephant","dancer","lotus","loom","moth","lens","charkha","mirror"];
+const SCREENS=["ccg_duel","sanctuary","deck_3d","card_probes","probes_hub","river","topic","words","forge","play","chariot","salt","wheel","elephant","dancer","lotus","loom","moth","lens","charkha","mirror"];
+const PACKS=[
+ {img:"pack_naciketa.webp",sa:"नचिकेतस्",ru:["Вопрос Начикетаса","5 карт Врат Смерти: Три ночи у порога, Начикетас и Аватара Ямы."],en:["Nachiketa’s Question","5 Gate of Death cards: Three Nights, Nachiketa & Avatar of Yama."]},
+ {img:"pack_ratha.webp",sa:"रथ",ru:["Колесница","5 карт пути: Вожжи Буддхи, Возничий, Гаруда и Слон Мудрости."],en:["The Chariot","5 path cards: Reins of Buddhi, Charioteer, Garuda & Wisdom Elephant."]},
+ {img:"pack_tattvam.webp",sa:"तत्त्वमसि",ru:["Ты есть То","5 карт скрытой сути: Семя Баньяна, Соль в воде и Печать Атмана."],en:["Tat Tvam Asi","5 hidden essence cards: Banyan Seed, Salt in Water & Seal of Atman."]},
+ {img:"pack_neti.webp",sa:"नेति नेति",ru:["Не это, не это","5 карт различения: Чистый Свидетель, Покров Майи и Гаятри."],en:["Neti, Neti","5 discernment cards: Pure Witness, Veil of Maya & Gayatri."]},
+ {img:"pack_gargi.webp",sa:"गार्गी",ru:["Гарги спрашивает","5 карт диспута у Джанаки: Нить Эфира, Гарги Вачакнави и Нага-Страж."],en:["Gargi Asks","5 Janaka court cards: Thread of Akasha, Gargi & Naga Guardian."]}
+];
 const C=DATA.counts;
 const I={
-ru:{n_try:"Попробовать",n_screens:"Экраны",n_river:"Река",n_dl:"Скачать",n_faq:"Вопросы",
- h1:"Две пряди, <em>одна нить</em>: слово и мысль Индии",
- lead:"Санскрит с пали и живым хинди и индийская мысль от Упанишад до Амбедкара. Не тест с вариантами, а река из тем, где идею нужно потрогать руками.",
- dl_btn:"Скачать",try_btn:"Зажечь лампу",chips:["Работает офлайн","Без рекламы и аккаунтов","Русский и English","Микрофон по желанию"],
- stats:[[C.epochs,"эпох на реке"],[C.topics,"тема"],[C.words,"слов санскрита"],[C.plays,"спектаклей"]],
+ru:{n_ccg:"Карточная игра",n_screens:"Экраны",n_devlog:"Девлог",n_river:"Река",n_dl:"Скачать",
+ h1:"<em>Карточная игра</em> по философии Индии и санскриту",
+ lead:"Коллекционная карточная игра (ККИ) в стиле «Ожившей миниатюры»: большая колода Упанишад на 24+ карты, тематические паки рассказов, 3D-осмотр карт, живые диорамы и санскрит.",
+ dl_btn:"Скачать",try_btn:"Пробы дизайна",chips:["ККИ-дуэли Шастрартха","5 паков Упанишад","Работает офлайн","Android и Windows"],
+ stats:[[24,"карт в колоде Упанишад"],[5,"паков рассказов"],[C.topics,"тем на реке"],[C.words,"слов санскрита"]],
+ k_ccg:"ККИ · Шастрартха",ccg_h:"Коллекционная карточная игра",ccg_p:"Проходите главы Упанишад через святилище истории, вскрывайте тематические паки рассказов и побеждайте мудрецов в дуэлях — снижением HP или сбором 3 Праман Просветления.",
+ k_devlog:"Дневник разработки",devlog_h:"Блог разработчика (Devlog)",devlog_p:"Хроника того, как Sutra превращается в полноценную коллекционную карточную игру.",
+ devlog:[
+  ["2 дек 2026","Упанишады · Паки","Святилище глав и 5 тематических паков Упанишад","Заменили плоские списки кнопок в разделе Упанишад на графическое Святилище с живыми артефактами (Лампада Рассказа, Кузница Доводов, Костёр Диспута). Добавили большую колоду на 24 карты и 5 расписных паков по 5 карт для каждого рассказа — от «Вопроса Начикетаса» до «Гарги спрашивает»."],
+  ["2 дек 2026","Графика карт","Полноценные карты MTG, 5 дизайнов и спрайтовые цифры","Перешли на просторные пропорции карт в стиле MTG: 90% площади отдано арту и тексту. Нарисовали 12 иллюстраций «Ожившей миниатюры» (512×512), 5 вариантов рамок карт на выбор, чистые спрайтовые цифры 0–9 и иллюстрированные подсказки по тапу для каждого параметра и ключевого слова."],
+  ["1 дек 2026","Геймдизайн","Механика Шастрартхи: Даршаны, Праманы и 3D-осмотр","Внедрили правила ККИ: зоны колоды/руки/стола/Бардо, стек эффектов LIFO, 3 Даршаны (Веданта, Санкхья, Ньяя) и альтернативную победу «Просветлением» при сборе 3 Праман. При долгом нажатии на любую карту (включая карты соперника) открывается 3D-осмотр с философией и комментарием попугая Шуки."],
+  ["30 ноя 2026","Прототипы","От 4 проб единой игры к ККИ-основе","Создали 4 игровых прототипа в едином стиле: тактическую дуэль, 2D-приключение на гхате, речную одиссею на ладье и ККИ-дуэль. По итогам тестов именно карточная механика лучше всего объединила изучение философии, санскрита и босс-диспуты."]
+ ],
  k_feat:"Как это устроено",feat_h:"Понять руками",feat_p:"В каждой теме две пряди: «Слово» и «Мысль». Когда пройдены обе, они связываются в узел.",
  feats:[["Живые диорамы","У темы своя сцена: бросить соль в воду, обуздать колесницу, прясть ровную нить. Сначала действие, потом возражение и объяснение из того, что вы сделали."],["Театр","Спектакли с декорациями, героями и музыкой: Начикетас у Смерти, уход Сиддхартхи, диспуты в Наланде."],["Слово","Новые слова с пали и хинди, письмо деванагари чернилами, кузница сандхи и мантра на воде."],["Бардо","Мир без смерти: забытые слова не пропадают, а ждут повторения и возвращаются."],["Гость у костра","Мыслитель из другой традиции садится рядом, и вы решаете, сходятся они или спорят."],["Зеркало","Ваше имя деванагари, ваша нить из пройденного и «Какой ты философ»: этим можно поделиться."]],
  k_try:"Прямо здесь",try_h:"Попробуйте за минуту",try_p:"Три маленьких отрывка того, что ждёт в приложении.",
@@ -219,7 +264,7 @@ ru:{n_try:"Попробовать",n_screens:"Экраны",n_river:"Река",n
  forge_h:"Что получится, когда звуки встретятся?",forge_p:"Выберите звук на стыке.",forge_no:"Форма не подошла, металл треснул. Попробуйте другую.",forge_next:"Следующий слиток",
  words_h:"Слова из «Лесных учений»",words_p:"Нажмите на слово. Голос синтезированный, хинди.",
  k_screens:"Приложение",screens_h:"Как это выглядит",screens_p:"Снимки собраны из самого приложения. Интерфейс есть и на английском.",
- shots:{river:"Река тем",topic:"Две пряди",words:"Новое слово",forge:"Кузница сандхи",play:"Театр",chariot:"Колесница разума",salt:"Соль в воде",wheel:"Колесо причин",elephant:"Слон в темноте",dancer:"Танцовщица",lotus:"Синий лотос",loom:"Ткач",moth:"Мотылёк и свеча",lens:"Что сказано",charkha:"Ровная нить",mirror:"Зеркало"},
+ shots:{ccg_duel:"ККИ-дуэль (Проба 4)",sanctuary:"Святилище Упанишад",deck_3d:"Колода 3D (24 карты)",card_probes:"5 дизайнов карт",probes_hub:"4 пробы игры",river:"Река тем",topic:"Две пряди",words:"Новое слово",forge:"Кузница сандхи",play:"Театр",chariot:"Колесница разума",salt:"Соль в воде",wheel:"Колесо причин",elephant:"Слон в темноте",dancer:"Танцовщица",lotus:"Синий лотос",loom:"Ткач",moth:"Мотылёк и свеча",lens:"Что сказано",charkha:"Ровная нить",mirror:"Зеркало"},
  k_river:"Маршрут",river_h:"Река знания",river_p:"От Упанишад до Нового времени.",
  k_plays:"Театр",plays_h:"Спектакли",plays_p:"Реконструкции по мотивам текстов и споров. Где разговор сочинён, это сказано прямо в спектакле.",
  k_dl:"Скачать",dl_h:"Взять с собой",dl_sub:"Бесплатно.",get:"Скачать",notes:"Что нового и все файлы",
@@ -229,11 +274,19 @@ ru:{n_try:"Попробовать",n_screens:"Экраны",n_river:"Река",n
  faq:[["Нужно ли знать санскрит заранее?","Нет. Слова даются понемногу, с чтением латиницей, переводом и голосом."],["Нужен ли интернет?","Нет, уроки, графика, музыка и голос лежат внутри приложения."],["Зачем приложению микрофон?","Для нескольких необязательных игр, где слышны долгота и ровность звука. Звук не сохраняется, речь не распознаётся. Микрофон можно отключить сразу или в настройках."],["Насколько точны тексты?","Тексты, переводы и картинки создавались с помощью ИИ и пока не проверены специалистом. Возможны ошибки в датах, цитатах и санскрите. Санскрит читает голос хинди. Для учёбы и ссылок сверяйтесь с источниками."],["Есть ли версия для iPhone?","Пока нет: только Android и Windows."],["Windows пишет, что не хватает MSVCP140.dll","Установите «Microsoft Visual C++ Redistributable» (x64) с сайта Microsoft."]],
  k_don:"Поддержка",don_h:"Поддержать проект",don_p:"Sutra бесплатна. Если хотите помочь ей расти, вот адреса. Проверьте сеть перед отправкой.",copy:"Копировать",copied:"Скопировано",
  foot:"санскрит и мысль Индии",up:"Наверх ↑"},
-en:{n_try:"Try it",n_screens:"Screens",n_river:"River",n_dl:"Download",n_faq:"FAQ",
- h1:"Two strands, <em>one thread</em>: the word and the thought of India",
- lead:"Sanskrit with Pali and living Hindi, and Indian thought from the Upanishads to Ambedkar. Not a multiple-choice quiz but a river of topics where you handle each idea yourself.",
- dl_btn:"Download",try_btn:"Light the lamp",chips:["Works offline","No ads, no accounts","Russian and English","Microphone optional"],
- stats:[[C.epochs,"eras on the river"],[C.topics,"topics"],[C.words,"Sanskrit words"],[C.plays,"plays"]],
+en:{n_ccg:"Card Game",n_screens:"Screens",n_devlog:"Devlog",n_river:"River",n_dl:"Download",
+ h1:"A <em>Collectible Card Game</em> of Indian Philosophy & Sanskrit",
+ lead:"A Living Miniature CCG: a 24+ card Upanishads deck, story-specific booster packs, 3D MTG-style card inspection, interactive sanctuary dioramas, and Sanskrit.",
+ dl_btn:"Download",try_btn:"Try it",chips:["Shastrartha CCG Duels","5 Upanishad Packs","Works offline","Android & Windows"],
+ stats:[[24,"cards in Upanishads deck"],[5,"story card packs"],[C.topics,"topics on the river"],[C.words,"Sanskrit words"]],
+ k_ccg:"CCG · Shastrartha",ccg_h:"Collectible Card Game",ccg_p:"Explore Upanishad chapters through interactive sanctuary scenes, open story-specific card packs, and defeat sages in duels — by HP or by gathering all 3 Pramanas of Enlightenment.",
+ k_devlog:"Development Log",devlog_h:"Developer Blog (Devlog)",devlog_p:"How Sutra evolved into a full Collectible Card Game rooted in Indian philosophy.",
+ devlog:[
+  ["Dec 2, 2026","Upanishads · Packs","Chapter Sanctuaries & 5 Thematic Upanishad Packs","Replaced flat lesson button grids in the Upanishads section with an interactive Sanctuary Diorama featuring clickable Living Miniature artifacts. Added a 24-card Upanishads Big Deck and 5 painted 5-card story packs from Nachiketa’s Question to Gargi Asks."],
+  ["Dec 2, 2026","Card Art & UI","Full MTG-Proportioned Cards, 5 Frame Probes & Sprite Digits","Redesigned cards with thin 5% borders so 90% of card space highlights full-bleed Living Miniature paintings (512×512) and crisp rules. Added 5 selectable card frame themes, bold 0–9 sprite digits, and illustrated tap/hover tooltips."],
+  ["Dec 1, 2026","Mechanics","Shastrartha CCG: Darshanas, Pramanas & 3D Inspection","Built the core CCG engine with Deck/Hand/Board/Bardo zones, LIFO effect stack, 3 Darshanas (Vedanta, Sankhya, Nyaya), and Enlightenment victory via 3 Pramanas. Long-press or tap any card (including enemy minions) for 3D inspection with Shuka’s commentary."],
+  ["Nov 30, 2026","Prototypes","From 4 Game Probes to a Unified Card Game","Tested 4 playable prototypes in the Living Miniature style — Tactical Duel, 2D Ghat Adventure, River Odyssey, and CCG Duel — and chose the CCG as the unifying core of the game."]
+ ],
  k_feat:"How it works",feat_h:"Understand by doing",feat_p:"Every topic has two strands, Word and Thought. Finish both and they tie into a knot.",
  feats:[["Living dioramas","Each topic has its own scene: drop salt into water, rein in a chariot, spin an even thread. First you act, then comes an objection and an explanation drawn from what you did."],["Theater","Plays with sets, characters and music: Nachiketas before Death, Siddhartha leaving home, debates at Nalanda."],["The word","New words with Pali and Hindi, Devanagari in ink, a sandhi forge and a mantra on water."],["Bardo","A world without death: forgotten words are not lost, they wait to be reviewed and come back."],["Guest by the fire","A thinker from another tradition sits down beside you, and you decide whether they agree or quarrel."],["Mirror","Your name in Devanagari, your thread of finished lessons and “Which philosopher are you”: ready to share."]],
  k_try:"Right here",try_h:"Try it in a minute",try_p:"Three small pieces of what waits in the app.",
@@ -242,7 +295,7 @@ en:{n_try:"Try it",n_screens:"Screens",n_river:"River",n_dl:"Download",n_faq:"FA
  forge_h:"What happens when two sounds meet?",forge_p:"Pick the sound at the seam.",forge_no:"That mould does not fit, the metal cracked. Try another.",forge_next:"Next ingot",
  words_h:"Words from the Forest Teachings",words_p:"Tap a word. The voice is a synthetic Hindi one.",
  k_screens:"The app",screens_h:"How it looks",screens_p:"Screens rendered from the app itself, shown in Russian. The interface is also available in English.",
- shots:{river:"River of topics",topic:"Two strands",words:"A new word",forge:"Sandhi forge",play:"Theater",chariot:"Chariot of reason",salt:"Salt in water",wheel:"Wheel of causes",elephant:"Elephant in the dark",dancer:"The dancer",lotus:"Blue lotus",loom:"The weaver",moth:"Moth and candle",lens:"What is said",charkha:"The even thread",mirror:"Mirror"},
+ shots:{ccg_duel:"CCG Duel (Probe 4)",sanctuary:"Upanishad Sanctuary",deck_3d:"3D Deck (24 Cards)",card_probes:"5 Card Designs",probes_hub:"4 Game Probes",river:"River of topics",topic:"Two strands",words:"A new word",forge:"Sandhi forge",play:"Theater",chariot:"Chariot of reason",salt:"Salt in water",wheel:"Wheel of causes",elephant:"Elephant in the dark",dancer:"The dancer",lotus:"Blue lotus",loom:"The weaver",moth:"Moth and candle",lens:"What is said",charkha:"The even thread",mirror:"Mirror"},
  k_river:"The route",river_h:"River of knowledge",river_p:"From the Upanishads to the Modern Age.",
  k_plays:"Theater",plays_h:"Plays",plays_p:"Reconstructions inspired by texts and disputes. Where a conversation is invented, the play says so.",
  k_dl:"Download",dl_h:"Take it with you",dl_sub:"Free.",get:"Download",notes:"Release notes and all files",
@@ -343,6 +396,8 @@ function render(){
   el("#chips",t.chips.map(c=>`<span>${c}</span>`).join(""));
   el("#stats",t.stats.map(([n,s])=>`<div class="stat"><b>${n}</b><span>${s}</span></div>`).join(""));
   el("#feats",t.feats.map(([h,p])=>`<article class="feat"><h3>${h}</h3><p>${p}</p></article>`).join(""));
+  el("#packs",PACKS.map(p=>`<article class="pack"><img src="img/ccg/${p.img}" alt="${p[L][0]}" loading="lazy"><small lang="sa">${p.sa}</small><h3>${p[L][0]}</h3><p>${p[L][1]}</p></article>`).join(""));
+  el("#devlog-list",t.devlog.map(([date,tag,title,body])=>`<article class="dlog"><div class="dlog-meta"><span>${date}</span><span class="dlog-tag">${tag}</span></div><h3>${title}</h3><p>${body}</p></article>`).join(""));
   renderDemo();
   el("#rail",SCREENS.map(s=>`<figure><img src="img/screens/${s}.webp" alt="${t.shots[s]}" loading="lazy" width="430" height="930"><figcaption>${t.shots[s]}</figcaption></figure>`).join(""));
   el("#epochs",DATA.epochs.filter(e=>e.topics.length).map(e=>{
