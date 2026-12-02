@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter Sanctuaries &amp; 5 Thematic Upanishad Packs — Sutra Devlog</title>
+<meta name="description" content="How Sutra replaced flat lesson button grids with an interactive Upanishad Sanctuary diorama, a 24+ card Big Deck, and 5 painted story booster packs.">
+<link rel="canonical" href="https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/sanctuary-and-packs.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html">
+<meta property="og:title" content="Chapter Sanctuaries &amp; 5 Thematic Upanishad Packs — Sutra Devlog">
+<meta property="og:description" content="Replacing flat menus with a Living Miniature Sanctuary and 5 story-specific Upanishad card packs.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/sanctuary.webp">
+<meta property="article:published_time" content="2026-12-02T10:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, CCG, Upanishads, Game Design">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../devlog/devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Chapter Sanctuaries & 5 Thematic Upanishad Packs",
+  "description": "Replacing flat lesson menus in Sutra with an interactive Upanishad Sanctuary diorama, a 24+ card deck, and 5 story booster packs.",
+  "image": "https://sutra.doepic.ai/img/screens/sanctuary.webp",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/?lang=en" },
+    { "@type": "ListItem", "position": 2, "name": "Devlog", "item": "https://sutra.doepic.ai/en/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "Sanctuaries & 5 Packs", "item": "https://sutra.doepic.ai/en/devlog/sanctuary-and-packs.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="../../index.html?lang=en"><img class="mark" src="../../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../../index.html?lang=en#ccg">Card Game</a>
+      <a href="../../index.html?lang=en#screens">Screens</a>
+      <a href="./" aria-current="page">Devlog</a>
+      <a href="../../index.html?lang=en#river">River</a>
+      <a href="../../index.html?lang=en#download">Download</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../../devlog/sanctuary-and-packs.html" onclick="try{localStorage.setItem('lang','ru')}catch{}" aria-label="Переключить на русский">RU</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html?lang=en">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Devlog</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Sanctuaries &amp; 5 Packs</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-12-02">Dec 2, 2026</time>
+      <span class="badge">Upanishads · Packs</span>
+    </div>
+    <h1>Chapter Sanctuaries &amp; 5 Thematic Upanishad Packs</h1>
+    <p class="lead">Why we replaced flat button grids with an interactive Sanctuary Diorama featuring clickable Living Miniature artifacts, and how 5 story packs tie narrative chapters directly to your CCG deck.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>The Problem: Flat Menus Break Immersion</h2>
+    <p>In early builds of Sutra, every topic screen looked like a standard course menu: a title card followed by a stack of buttons ("Word Strand", "Thought Strand", "Guest by the Fire"). While functional, a wall of buttons immediately broke the Living Miniature atmosphere.</p>
+    <p>When a player enters the "Forest Teachings" (Upanishads) epoch, they should step into a living shrine rather than a settings list. That led to the <strong>Chapter Sanctuary</strong> — an interactive diorama hub where each part of the learning and card-game loop is represented by a physical artifact.</p>
+
+    <figure class="shot">
+      <img src="../../img/screens/sanctuary.webp" alt="Upanishad Sanctuary screen with clickable artifacts and deck access" width="430" height="930" fetchpriority="high">
+      <figcaption>The Upanishad Sanctuary: players tap painted artifacts in the scene instead of text buttons.</figcaption>
+    </figure>
+
+    <h2>Inside the Sanctuary</h2>
+    <p>Each Sanctuary scene brings together four interactive touchpoints:</p>
+    <ul>
+      <li><strong>Story Lamp</strong> — launches the chapter's interactive diorama (such as the rope and lamp or salt in water), where you act first and discover the philosophy from what you did.</li>
+      <li><strong>Forge of Reason &amp; Words</strong> — opens Sanskrit vocabulary, Devanagari writing, and the sandhi forge.</li>
+      <li><strong>Debate Fire</strong> — starts a Shastrartha duel or a fireside dialogue with a guest thinker.</li>
+      <li><strong>Set Chest</strong> — opens the story-specific booster pack for that chapter.</li>
+    </ul>
+
+    <h2>5 Thematic 5-Card Story Packs</h2>
+    <p>To connect the Collectible Card Game directly to the philosophical journey, we tied the <em>Aranya Rahasya: Upanishads</em> set (<code>kUpanishadDeckSet</code>) to five signature ghats. Mastering each chapter awakens its painted booster pack:</p>
+    <ol>
+      <li><strong>Nachiketa’s Question</strong> (नचिकेतस्) — 5 Gate of Death cards: Three Nights, Nachiketa, and Avatar of Yama.</li>
+      <li><strong>The Chariot</strong> (रथ) — 5 path cards from the Katha Upanishad: Reins of Buddhi, Charioteer, Garuda, and Wisdom Elephant.</li>
+      <li><strong>Tat Tvam Asi</strong> (तत्त्वमसि) — 5 hidden essence cards from the Chandogya Upanishad: Banyan Seed, Salt in Water, and Seal of Atman.</li>
+      <li><strong>Neti, Neti</strong> (नेति नेति) — 5 discernment cards: Pure Witness, Veil of Maya, and Gayatri.</li>
+      <li><strong>Gargi Asks</strong> (गार्गी) — 5 Janaka court debate cards: Thread of Akasha, Gargi Vachaknavi, and Naga Guardian.</li>
+    </ol>
+
+    <div class="art-grid-4" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+      <figure><img src="../../img/ccg/pack_naciketa.webp" alt="Nachiketa pack" width="256" height="256" loading="lazy"><figcaption>Nachiketa</figcaption></figure>
+      <figure><img src="../../img/ccg/pack_ratha.webp" alt="The Chariot pack" width="256" height="256" loading="lazy"><figcaption>Chariot</figcaption></figure>
+      <figure><img src="../../img/ccg/pack_tattvam.webp" alt="Tat Tvam Asi pack" width="256" height="256" loading="lazy"><figcaption>Tat Tvam Asi</figcaption></figure>
+      <figure><img src="../../img/ccg/pack_neti.webp" alt="Neti Neti pack" width="256" height="256" loading="lazy"><figcaption>Neti, Neti</figcaption></figure>
+      <figure><img src="../../img/ccg/pack_gargi.webp" alt="Gargi Asks pack" width="256" height="256" loading="lazy"><figcaption>Gargi</figcaption></figure>
+    </div>
+
+    <h2>24+ Card Big Deck &amp; 30-Card Progression</h2>
+    <p>The set begins with a balanced 24-card starter deck on a 1→7 mana curve. As you win duels across the 5 Upanishad ghats, you unlock all 5 signature Sutras, expanding the full collectible deck to 30 cards.</p>
+
+    <div class="status-grid">
+      <div class="status-box">
+        <h3>Done</h3>
+        <ul>
+          <li>Interactive Upanishad Sanctuary with clickable artifacts.</li>
+          <li>5 painted story pack illustrations and 24+ balanced cards.</li>
+          <li>Automatic card unlocking tied to ghat duel victories.</li>
+        </ul>
+      </div>
+      <div class="status-box">
+        <h3>In Progress</h3>
+        <ul>
+          <li>Pack-opening animation with golden spark particles.</li>
+          <li>Sanctuary layouts for "Those Who Left Home" and "Epic and Gita".</li>
+          <li>Cross-epoch artifact synergies for upcoming sets.</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a class="btn s" href="./">← All Devlog Articles</a>
+      <a class="btn p" href="mtg-cards-and-frames.html">Next: MTG Cards &amp; 5 Frames →</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · Sanskrit and the thought of India<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../../index.html?lang=en">Home</a>
+      <a href="./">Devlog</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From 4 Game Probes to a Unified Collectible Card Game — Sutra Devlog</title>
+<meta name="description" content="How Sutra tested 4 playable game prototypes (Tactical RPG, 2D Ghat Adventure, River Odyssey, and CCG Duel) and unified Sanskrit, theater, and 8 epochs around the CCG.">
+<link rel="canonical" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html">
+<meta property="og:title" content="From 4 Game Probes to a Unified Collectible Card Game — Sutra Devlog">
+<meta property="og:description" content="Why Probe 4 (CCG Duel) beat three other prototypes and became the unifying core of Sutra.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/probes_hub.webp">
+<meta property="article:published_time" content="2026-11-30T15:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, Prototypes, Dioramas, Sanskrit">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../devlog/devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "From 4 Game Probes to a Unified Collectible Card Game",
+  "description": "Playtesting 4 distinct game prototypes in Sutra and choosing the Collectible Card Game to unify Indian philosophy, dioramas, theater, and Sanskrit.",
+  "image": "https://sutra.doepic.ai/img/screens/probes_hub.webp",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/?lang=en" },
+    { "@type": "ListItem", "position": 2, "name": "Devlog", "item": "https://sutra.doepic.ai/en/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "From 4 Probes to CCG", "item": "https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="../../index.html?lang=en"><img class="mark" src="../../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../../index.html?lang=en#ccg">Card Game</a>
+      <a href="../../index.html?lang=en#screens">Screens</a>
+      <a href="./" aria-current="page">Devlog</a>
+      <a href="../../index.html?lang=en#river">River</a>
+      <a href="../../index.html?lang=en#download">Download</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../../devlog/from-four-probes-to-ccg.html" onclick="try{localStorage.setItem('lang','ru')}catch{}" aria-label="Переключить на русский">RU</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html?lang=en">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Devlog</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">From 4 Probes to CCG</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-11-30">Nov 30, 2026</time>
+      <span class="badge">Prototypes · History</span>
+    </div>
+    <h1>From 4 Game Probes to a Unified Collectible Card Game</h1>
+    <p class="lead">Before committing to a Collectible Card Game, we built 4 playable prototypes in the same Living Miniature style. Here is what playtesting revealed and how everything clicked into one system.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>Four Probes: Finding the Right Genre for Philosophy</h2>
+    <p>Once Sutra already held <strong>8 epochs</strong>, <strong>41 topics</strong>, <strong>247 Sanskrit words</strong>, interactive dioramas, and 8 theater plays, we needed a unifying game loop. Instead of guessing on paper, we built <code>ProbesHubScreen</code> with four playable prototypes:</p>
+    <ol>
+      <li><strong>Probe 1 · Tactical Card RPG</strong> — a 3-node sawtooth path with diorama cards (Lamp, Salt, Chariot), 3-Guna synergy, and Sandhi syllable fusion crits.</li>
+      <li><strong>Probe 2 · 2D Ghat Adventure</strong> — direct control of Nachiketas and Shuka across a parallax courtyard with diya lighting and Yama's Gate trial.</li>
+      <li><strong>Probe 3 · River Odyssey</strong> — a kinetic lotus-skiff voyage down the River of Knowledge collecting Sanskrit seals and switching Guna stances.</li>
+      <li><strong>Probe 4 · MTG / Hearthstone CCG Duel</strong> — a 2-lane board with ramping mana, creatures, spells, Bardo, and philosophical boss debates.</li>
+    </ol>
+
+    <figure class="shot">
+      <img src="../../img/screens/probes_hub.webp" alt="Probes Hub screen in Sutra with 4 playable prototypes" width="430" height="930" fetchpriority="high">
+      <figcaption>The 4 Game Probes hub inside Sutra — every prototype is playable end-to-end.</figcaption>
+    </figure>
+
+    <h2>Why Probe 4 (CCG) Won</h2>
+    <p>In playtests, the 2D courtyard and river arcade felt fun in isolation, but did not scale cleanly across 41 philosophical topics — every new school would have needed bespoke level geometry. By contrast, the <strong>Collectible Card Game</strong> fit the material naturally:</p>
+    <ul>
+      <li>Every concept, thinker, or parable becomes a collectible card with artwork and primary-source lore.</li>
+      <li>Sanskrit lessons (Sandhi Forge, vocabulary) and interactive dioramas (Chariot of Reason, Salt in Water) feed directly into card unlocks and booster packs.</li>
+      <li>Boss debates against sages like Charvaka, Nagarjuna, or Yama gain genuine tactical depth.</li>
+    </ul>
+
+    <div class="shot-pair">
+      <figure class="shot">
+        <img src="../../img/screens/river.webp" alt="River of Knowledge with 8 epochs in Sutra" width="430" height="930" loading="lazy">
+        <figcaption>The River of Knowledge: 8 epochs from the Vedas and Upanishads to the Modern Age.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../../img/screens/forge.webp" alt="Sandhi Forge interactive Sanskrit syllable fusion" width="430" height="930" loading="lazy">
+        <figcaption>The Sandhi Forge and Living Dioramas now fuel your card collection.</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout">
+      <strong>What Comes Next</strong>
+      <p>All four probes remain accessible in the in-app Probes Hub as a playable archive, while active development pushes forward on Shastrartha CCG, Chapter Sanctuaries, and new epoch booster packs.</p>
+    </div>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a class="btn s" href="shastrartha-ccg-mechanics.html">← Shastrartha Mechanics</a>
+      <a class="btn p" href="./">Back to Devlog Hub</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · Sanskrit and the thought of India<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../../index.html?lang=en">Home</a>
+      <a href="./">Devlog</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

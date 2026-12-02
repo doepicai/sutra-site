@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shastrartha CCG: Zones, LIFO Stack, Darshanas, Pramanas &amp; 3D Inspection — Sutra Devlog</title>
+<meta name="description" content="Inside Sutra's CCG engine: 5 card zones (Deck, Hand, Limbo, Board, Bardo), LIFO effect stack, 3 Darshanas, Enlightenment victory via 3 Pramanas, and 3D deck inspection.">
+<link rel="canonical" href="https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/shastrartha-ccg-mechanics.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html">
+<meta property="og:title" content="Shastrartha CCG: Zones, LIFO Stack, Darshanas &amp; 3D Inspection — Sutra Devlog">
+<meta property="og:description" content="24 HP, ramping 1→8 mana, Bardo &amp; Limbo zones, LIFO stack, 3-Pramana Enlightenment win condition, and 3D deck showcase.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/ccg_duel.webp">
+<meta property="article:published_time" content="2026-12-01T12:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, Game Design, CCG, Shastrartha">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../devlog/devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Shastrartha CCG: Zones, LIFO Stack, Darshanas, Pramanas & 3D Inspection",
+  "description": "Technical breakdown of Sutra's CCG engine: zones, LIFO effect stack, 3 Darshanas, Enlightenment victory via 3 Pramanas, and 3D inspection.",
+  "image": "https://sutra.doepic.ai/img/screens/ccg_duel.webp",
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/?lang=en" },
+    { "@type": "ListItem", "position": 2, "name": "Devlog", "item": "https://sutra.doepic.ai/en/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "Shastrartha Mechanics", "item": "https://sutra.doepic.ai/en/devlog/shastrartha-ccg-mechanics.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="../../index.html?lang=en"><img class="mark" src="../../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../../index.html?lang=en#ccg">Card Game</a>
+      <a href="../../index.html?lang=en#screens">Screens</a>
+      <a href="./" aria-current="page">Devlog</a>
+      <a href="../../index.html?lang=en#river">River</a>
+      <a href="../../index.html?lang=en#download">Download</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../../devlog/shastrartha-ccg-mechanics.html" onclick="try{localStorage.setItem('lang','ru')}catch{}" aria-label="Переключить на русский">RU</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html?lang=en">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Devlog</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Shastrartha Mechanics</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-12-01">Dec 1, 2026</time>
+      <span class="badge">Mechanics · Engine</span>
+    </div>
+    <h1>Shastrartha CCG: Zones, LIFO Stack, Darshanas, Pramanas &amp; 3D Inspection</h1>
+    <p class="lead">Inside Sutra's card engine: a strict 5-zone card lifecycle, LIFO effect resolution, two distinct paths to victory, and an interactive 3D deck showcase.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>Shastrartha: Philosophical Debate as a Card Duel</h2>
+    <p>In classical India, <em>shastrartha</em> was a formal public debate where scholars prevailed through precision of argument and valid means of knowledge. We modeled this structure directly in <code>ccg_engine.dart</code>.</p>
+    <p>Each side begins with <strong>24 HP</strong> (clarity of mind) and mana ramping from <strong>1 to 8</strong>. Players summon sages, guardians, and spells onto a two-lane board, with two ways to win: reduce your opponent's HP to zero, or unite all <strong>3 Pramanas of Enlightenment</strong>.</p>
+
+    <div class="shot-pair">
+      <figure class="shot">
+        <img src="../../img/screens/ccg_duel.webp" alt="Shastrartha CCG duel board in Sutra" width="430" height="930" fetchpriority="high">
+        <figcaption>Duel board: minions, ramping mana, keyword badges, and Pramana indicators.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../../img/screens/deck_3d.webp" alt="Interactive 3D MTG-style deck box and card list" width="430" height="930">
+        <figcaption>3D Deck Showcase for Aranya Rahasya: rotate the deck box and inspect the mana curve.</figcaption>
+      </figure>
+    </div>
+
+    <h2>Five Card Zones &amp; LIFO Effect Stack</h2>
+    <p>To keep state deterministic and bug-free, every <code>CardInstance</code> belongs to one of five explicit zones (<code>CardZone</code>):</p>
+    <ul>
+      <li><code>deck</code> — draw pile (running empty triggers incremental <code>fatigue</code>).</li>
+      <li><code>hand</code> — cards currently held by the player or AI sage.</li>
+      <li><code>limbo</code> — transient casting zone while targeting spells or battlecries.</li>
+      <li><code>board</code> — active combat lane supporting <code>taunt</code>, <code>charge</code>, <code>divineShield</code>, <code>lifesteal</code>, <code>battlecry</code>, and <code>deathrattle</code>.</li>
+      <li><code>bardo</code> — the Bardo zone where defeated minions and resolved spells rest.</li>
+    </ul>
+    <p>All battlecries, deathrattles, and spell effects resolve through a <strong>LIFO effect stack</strong> (<code>StackItem</code>), ensuring chained triggers resolve cleanly in reverse-cast order.</p>
+
+    <h2>Three Darshanas &amp; Three Pramanas</h2>
+    <p>Every card belongs to one of three philosophical schools (<strong>Darshanas</strong>): <code>Vedanta</code>, <code>Sankhya</code>, or <code>Nyaya</code>. Insight cards also grant one of three <strong>Pramanas</strong> (valid means of knowledge):</p>
+    <ol>
+      <li><strong>Pratyaksha</strong> (प्रत्यक्ष) — direct perception.</li>
+      <li><strong>Anumana</strong> (अनुमान) — logical inference (e.g., smoke on the hill implies fire).</li>
+      <li><strong>Shabda</strong> (शब्द) — authoritative testimony.</li>
+    </ol>
+    <p>Collecting all three Pramanas in a single match triggers an immediate <strong>Enlightenment</strong> victory, rewarding control and insight decks even against high-HP bosses.</p>
+
+    <h2>3D Card Inspection &amp; Shuka's Commentary</h2>
+    <p>Long-pressing or tapping any card — including enemy minions on the board — opens a 3D inspection view. Players can examine the Living Miniature artwork, read primary-source <code>philosophy</code> notes, and hear a witty <code>shukaComment</code> from Shuka the parrot.</p>
+
+    <div class="status-grid">
+      <div class="status-box">
+        <h3>Done</h3>
+        <ul>
+          <li>Complete <code>ccg_engine.dart</code> with 5 zones and LIFO stack.</li>
+          <li>3-Pramana Enlightenment alternate win condition.</li>
+          <li>Interactive <code>CcgDeckShowcaseScreen</code> 3D box and 3D card inspector.</li>
+        </ul>
+      </div>
+      <div class="status-box">
+        <h3>In Progress</h3>
+        <ul>
+          <li>Smarter AI heuristics so sage bosses actively contest your 3rd Pramana.</li>
+          <li>Live debate event log (<code>CcgEventLog</code>) pinned to the board edge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a class="btn s" href="mtg-cards-and-frames.html">← MTG Cards &amp; 5 Frames</a>
+      <a class="btn p" href="from-four-probes-to-ccg.html">Next: From 4 Probes to CCG →</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · Sanskrit and the thought of India<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../../index.html?lang=en">Home</a>
+      <a href="./">Devlog</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
