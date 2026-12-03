@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upanishads Wiki, Puthis Manuscript &amp; Card Glossary — Sutra Devlog</title>
+<meta name="description" content="How Sutra gained a 49-entry illustrated Upanishads Wiki, a two-level Glossary Scroll Peek on every card, and a chapter-by-chapter Puthis reading mode.">
+<link rel="canonical" href="https://sutra.doepic.ai/en/devlog/upanishads-wiki-and-puthis.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/upanishads-wiki-and-puthis.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/upanishads-wiki-and-puthis.html">
+<link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/upanishads-wiki-and-puthis.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:url" content="https://sutra.doepic.ai/en/devlog/upanishads-wiki-and-puthis.html">
+<meta property="og:title" content="Upanishads Wiki, Puthis Manuscript &amp; Card Glossary — Sutra Devlog">
+<meta property="og:description" content="Two-level Glossary Scroll Peek on cards, 49 unique Living Miniature illustrations, and a chapter-based Upanishads reader.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/screens/wiki_puthis.webp">
+<meta property="article:published_time" content="2026-12-02T20:00:00+04:00">
+<meta property="article:section" content="Devlog">
+<meta property="article:tag" content="Sutra, Wiki, Upanishads, Puthis, Glossary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../../devlog/devlog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Upanishads Wiki, Puthis Manuscript & Card Glossary",
+  "description": "How Sutra gained a 49-entry illustrated Upanishads Wiki, a two-level Glossary Scroll Peek on every card, and a chapter-by-chapter Puthis reading mode.",
+  "image": "https://sutra.doepic.ai/img/screens/wiki_puthis.webp",
+  "datePublished": "2026-12-02",
+  "dateModified": "2026-12-02",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://sutra.doepic.ai/en/devlog/upanishads-wiki-and-puthis.html",
+  "author": { "@type": "Organization", "name": "doepic.ai" },
+  "publisher": { "@type": "Organization", "name": "doepic.ai", "url": "https://doepic.ai" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Sutra", "item": "https://sutra.doepic.ai/?lang=en" },
+    { "@type": "ListItem", "position": 2, "name": "Devlog", "item": "https://sutra.doepic.ai/en/devlog/" },
+    { "@type": "ListItem", "position": 3, "name": "Upanishads Wiki & Puthis", "item": "https://sutra.doepic.ai/en/devlog/upanishads-wiki-and-puthis.html" }
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="topnav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="../../index.html?lang=en"><img class="mark" src="../../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../../index.html?lang=en#ccg">Card Game</a>
+      <a href="../../index.html?lang=en#screens">Screens</a>
+      <a href="./" aria-current="page">Devlog</a>
+      <a href="../../index.html?lang=en#river">River</a>
+      <a href="../../index.html?lang=en#download">Download</a>
+    </div>
+    <div class="soc">
+      <a href="https://www.instagram.com/doepic.ai" target="_blank" rel="me noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/></g><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg></a>
+      <a href="https://github.com/doepicai" target="_blank" rel="me noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/arsenik/" target="_blank" rel="me noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.4h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.1zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.4H3.6V9h3.5v11.4zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg></a>
+    </div>
+    <a class="lang" href="../../devlog/upanishads-wiki-and-puthis.html" onclick="try{localStorage.setItem('lang','ru')}catch{}" aria-label="Переключить на русский">RU</a>
+  </div>
+</nav>
+
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html?lang=en">Sutra</a>
+      <span aria-hidden="true">/</span>
+      <a href="./">Devlog</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Upanishads Wiki &amp; Puthis</span>
+    </nav>
+    <div class="article-meta">
+      <time datetime="2026-12-02">Dec 2, 2026</time>
+      <span class="badge">Wiki · Upanishads</span>
+    </div>
+    <h1>Upanishads Wiki, Puthis Manuscript &amp; Card Glossary</h1>
+    <p class="lead">How every term, sage, and parable mentioned on Sutra’s cards became one tap away — without breaking duel flow, backed by bespoke art and a chapter-by-chapter Manuscript reader.</p>
+  </div>
+</header>
+
+<main class="article-wrap">
+  <article class="prose">
+    <h2>Bringing Living Lore Straight to the Cards</h2>
+    <p>Sutra’s cards are packed with Sanskrit concepts, sages, and classic parables: <em>Atman</em>, <em>Buddhi</em>, <em>Nachiketas</em>, <em>Yama</em>, <em>Tat Tvam Asi</em>, <em>Pramana</em>, and <em>Salt in Water</em>. Previously, curious players had no instant way to look up who Vajashravas was or why the chariot stands for the mind.</p>
+    <p>Now every term on every card is linked directly to an illustrated in-game encyclopedia.</p>
+
+    <figure class="shot">
+      <img src="../../img/screens/wiki_puthis.webp" alt="Sutra Wiki in Manuscript (Chapters) mode showing 6 Upanishad bundles and study progress" width="430" height="930" fetchpriority="high">
+      <figcaption>Sutra Wiki in Manuscript (Chapters) mode: 6 thematic Upanishad bundles with study progress.</figcaption>
+    </figure>
+
+    <h2>Two-Level Glossary Scroll Peek &amp; Wax Seals</h2>
+    <p>Jumping to a full-screen article mid-duel breaks immersion, so we built a two-level flow:</p>
+    <ul>
+      <li><strong>Concept Wax Seals under cards:</strong> inspecting any card automatically gathers every concept mentioned in its rules, philosophy, and Shuka’s commentary into clickable mini-art seals.</li>
+      <li><strong>Scroll Peek overlay:</strong> tapping an underlined term or a seal opens a palm-leaf scroll sheet with the concept’s art, Devanagari script, concise summary, and related concepts.</li>
+      <li><strong>Deep dive into the Manuscript:</strong> tapping <em>“Open in Manuscript”</em> opens the full Wiki article with facts and linked cards.</li>
+      <li><strong>“Fog of Wisdom” tracking:</strong> unread entries glow softly with an antique-gold border and are marked as studied once opened.</li>
+    </ul>
+
+    <h2>Standalone Reading: Manuscript (Puthis) Mode</h2>
+    <p>For players who want to read the Upanishads like a book, we added <strong>Manuscript (Chapters)</strong> mode. All 49 Upanishad entries are organized into 6 thematic bundles (from Vedanta basics and the Katha Upanishad to Gargi’s debate and Pramanas), complete with Previous/Next page-turner buttons and an instant switch to search &amp; filters.</p>
+
+    <h2>49 Unique Living Miniature Illustrations</h2>
+    <p>We audited every single Wiki entry and eliminated shared placeholder art: all 49 Upanishad entries now have their own bespoke artwork, including newly painted miniatures for Vedanta, Darshana, Tat Tvam Asi, Pratyaksha, Anumana, Chandogya, and Om.</p>
+
+    <div class="art-grid-4" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <figure><img src="../../img/wiki/wiki_vedanta.webp" alt="Vedanta miniature" width="256" height="256" loading="lazy"><figcaption>Vedanta</figcaption></figure>
+      <figure><img src="../../img/wiki/wiki_darshana.webp" alt="Darshana miniature" width="256" height="256" loading="lazy"><figcaption>Darshana</figcaption></figure>
+      <figure><img src="../../img/wiki/wiki_tat_tvam_asi.webp" alt="Tat Tvam Asi miniature" width="256" height="256" loading="lazy"><figcaption>Tat Tvam Asi</figcaption></figure>
+      <figure><img src="../../img/wiki/wiki_om.webp" alt="Om miniature" width="256" height="256" loading="lazy"><figcaption>Om</figcaption></figure>
+    </div>
+
+    <h2>A Strict Contract for Future Sections</h2>
+    <p>To ensure upcoming epochs and decks (Buddhism, Jainism, Bhagavad Gita, etc.) never ship without full Wiki coverage, <code>test/wiki_test.dart</code> now enforces a strict contract: every card must have Wiki coverage, every entry must belong to a Puthis chapter, all links must resolve, and every entry must have a unique, existing art asset.</p>
+
+    <div class="status-grid">
+      <div class="status-box">
+        <h3>What Is Live</h3>
+        <ul>
+          <li>49 Upanishad Wiki entries with 100% unique illustrations.</li>
+          <li>Two-level Glossary Scroll Peek &amp; concept wax seals on cards.</li>
+          <li>Puthis Manuscript chapter reader with persistent study progress.</li>
+          <li>Automated section coverage &amp; unique-art contract tests.</li>
+        </ul>
+      </div>
+      <div class="status-box">
+        <h3>Up Next</h3>
+        <ul>
+          <li>Wiki coverage for upcoming River epochs (Shramanas &amp; Buddha, Epic &amp; Gita).</li>
+          <li>Inline Sanskrit pronunciation audio inside Wiki articles.</li>
+          <li>New cards and boss encounters for the next chapters.</li>
+        </ul>
+      </div>
+    </div>
+
+    <nav class="article-nav" aria-label="Article navigation">
+      <a class="btn s" href="./">← All devlog posts</a>
+      <a class="btn p" href="sanctuary-and-packs.html">Previous: Sanctuaries &amp; 5 Packs →</a>
+    </nav>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    Sutra · Sanskrit and the thought of India<br>
+    <span style="display:inline-block;margin-top:8px">
+      <a href="../../index.html?lang=en">Home</a>
+      <a href="./">Devlog</a>
+      <a href="https://doepic.ai">doepic.ai</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
