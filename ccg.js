@@ -38,13 +38,27 @@ let L="ru",set=null,packSet="forest",pack=0,pulls=null,flipped=new Set();
 let pz=2,game=null,sel=null,showHint=false;
 let gSet="all",gType="all",gCost=null,gDeck=false,viewing=null;
 const t=()=>T[L];
-const img=name=>`img/sets/${name}.webp`;
+ const img=name=>`img/sets/${name}.webp`;
+ const cardLabels={
+   ru:{minion:"Существо",spell:"Заклинание",common:"Обычная",rare:"Редкая",sutra:"Сутра",sankhya:"Санкхья",nyaya:"Ньяя",vedanta:"Веданта",taunt:"Страж",charge:"Рывок",battlecry:"Клич",deathrattle:"Последний вздох",divineShield:"Щит Света",lifesteal:"Живая связь",attack:"Атака",health:"Здоровье",cost:"Мана"},
+   en:{minion:"Creature",spell:"Spell",common:"Common",rare:"Rare",sutra:"Sutra",sankhya:"Sankhya",nyaya:"Nyaya",vedanta:"Vedanta",taunt:"Taunt",charge:"Charge",battlecry:"Battlecry",deathrattle:"Deathrattle",divineShield:"Divine Shield",lifesteal:"Lifesteal",attack:"Attack",health:"Health",cost:"Mana"}
+ };
 
-function cardHtml(id,{m,cls="",attr=""}={}){
-  const c=CCG.cards[id],minion=c.kind==="minion";
-  const pr=c.pramana?`<span class="pr">${t().pr[["pratyaksha","anumana","shabda"].indexOf(c.pramana)][1]}</span>`:"";
-  const kw=m?(m.taunt?" taunt":"")+(m.shield?" shield":""):"";
-  return `<button type="button" class="tc ${c.rarity}${kw} ${cls}" ${attr} aria-label="${c.name[L]}"><span class="pic" style="background-image:url(${img(c.art)})"></span>${pr}<span class="nm">${c.name[L]}</span><span class="tx">${c.desc[L]}</span><span class="cost">${c.cost}</span>${minion?`<span class="atk">${m?m.atk:c.atk}</span><span class="hpv">${m?m.hp:c.hp}</span>`:""}</button>`;
+ function cardHtml(id,{m,cls="",attr="",full=false,tag="button"}={}){
+   const c=CCG.cards[id],minion=c.kind==="minion";
+   const pr=c.pramana?`<span class="pr">${t().pr[["pratyaksha","anumana","shabda"].indexOf(c.pramana)][1]}</span>`:"";
+   const kw=m?(m.taunt?" taunt":"")+(m.shield?" shield":""):"";
+   if(full){
+     const x=cardLabels[L];
+     const stats=minion?`<span title="${x.attack}"><img src="${img("ccg_icon_atk")}" alt="${x.attack}">${c.atk}</span><span title="${x.health}"><img src="${img("ccg_icon_hp")}" alt="${x.health}">${c.hp}</span>`:"";
+     return `<${tag}${tag==="button"?' type="button"':""} class="tc tc-full ${c.rarity}" ${attr}>
+       <span class="card-head"><span class="nm">${c.name[L]}</span><span class="card-mana" title="${x.cost}"><img src="${img("ccg_mana_bead")}" alt="${x.cost}">${c.cost}</span></span>
+       <span class="pic" style="background-image:url(${img(c.art)})"></span>
+       <span class="card-type">${x[c.kind]} · ${x[c.rarity]} · ${x[c.darshana]}<b lang="sa">${c.sa}</b></span>
+       <span class="card-rules">${c.kw.length?`<span class="card-keywords">${c.kw.map(k=>x[k]||k).join(" · ")}</span>`:""}<span class="tx">${c.desc[L]}</span>${pr}</span>
+       ${stats?`<span class="card-stats">${stats}</span>`:""}</${tag}>`;
+   }
+   return `<button type="button" class="tc ${c.rarity}${kw} ${cls}" ${attr} aria-label="${c.name[L]}"><span class="pic" style="background-image:url(${img(c.art)})"></span>${pr}<span class="nm">${c.name[L]}</span><span class="tx">${c.desc[L]}</span><span class="cost">${c.cost}</span>${minion?`<span class="atk">${m?m.atk:c.atk}</span><span class="hpv">${m?m.hp:c.hp}</span>`:""}</button>`;
 }
 function say(id){
   const c=CCG.cards[id];
@@ -96,7 +110,7 @@ function packs(){
   const s=setOf(packSet),p=s.packs[pack];
   let table;
   if(!pulls)table=`<div class="wrapper" id="wrapper"><div class="body"><img src="${img(p.art)}" alt="${p.title[L]}"></div><div class="strip"><img src="${img(p.art)}" alt=""></div><span class="cut"></span></div><p>${t().swipe}</p><button type="button" class="btn set" data-tear>${t().tear}</button>`;
-  else table=`<div class="pulls">${pulls.map((id,i)=>`<button type="button" class="flip ${CCG.cards[id].rarity}${flipped.has(i)?" up":""}" data-flip="${i}" style="animation-delay:${i*.09}s"><span class="flip-in"><span class="tc cb"></span>${cardHtml(id).replace("<button","<span").replace(/<\/button>$/,"</span>")}</span></button>`).join("")}</div><p>${t().tap}</p><div class="bar"><button type="button" data-flip-all>${t().flipAll}</button><button type="button" data-again>${t().again}</button></div>`;
+   else table=`<div class="pulls">${pulls.map((id,i)=>`<button type="button" class="flip ${CCG.cards[id].rarity}${flipped.has(i)?" up":""}" data-flip="${i}" style="animation-delay:${i*.09}s"><span class="flip-in"><span class="tc cb"></span>${cardHtml(id,{full:true,tag:"span"})}</span></button>`).join("")}</div><p>${t().tap}</p><div class="bar"><button type="button" data-flip-all>${t().flipAll}</button><button type="button" data-again>${t().again}</button></div>`;
   $("#packs-box").innerHTML=`<div class="pick">${CCG.sets.map(x=>`<button type="button" data-pset="${x.id}" aria-pressed="${x.id===packSet}">${x.name[L].split(":")[0]}</button>`).join("")}</div>
   <div class="boosters">${s.packs.map((x,i)=>`<button type="button" data-pack="${i}" aria-pressed="${i===pack}"><img src="${img(x.art)}" alt="" loading="lazy"><span>${x.title[L].replace(/^[^:]+:\s*/,"")}</span></button>`).join("")}</div>
   <div class="table">${table}</div><div id="meter">${meter()}</div>`;
@@ -214,7 +228,7 @@ function gallery(){
   $("#library-box").innerHTML=`<div class="pick"><button type="button" data-gset="all" aria-pressed="${gSet==="all"}">${x.allSets}</button>${CCG.sets.map(s=>`<button type="button" data-gset="${s.id}" aria-pressed="${gSet===s.id}">${s.name[L].split(":")[0]}</button>`).join("")}</div>
   <div class="pick">${Object.entries(x.types).map(([k,v])=>`<button type="button" data-gtype="${k}" aria-pressed="${gType===k}">${v}</button>`).join("")}${gSet==="all"?"":`<button type="button" data-gdeck aria-pressed="${gDeck}">${x.deckOnly} (24)</button><button type="button" data-list>${x.copyList}</button>`}</div>
   <div class="curve">${curve.map((n,i)=>`<button type="button" data-cost="${i+1}" aria-pressed="${gCost===i+1}"><span>${n}</span><i style="height:${n/max*70}px"></i><span>◆${i+1}${i===6?"+":""}</span></button>`).join("")}</div>
-  <p class="sub">${x.shown(list.length)}</p><div class="gallery" id="gallery">${list.map(i=>cardHtml(i,{attr:`data-view="${i}"`}).replace(/<\/button>$/,(owned.has(i)?`<span class="own" title="${x.got}">✓</span>`:"")+"</button>")).join("")}</div>`;
+   <p class="sub">${x.shown(list.length)}</p><div class="gallery" id="gallery">${list.map(i=>cardHtml(i,{full:true,attr:`data-view="${i}"`}).replace(/<\/button>$/,(owned.has(i)?`<span class="own" title="${x.got}">✓</span>`:"")+"</button>")).join("")}</div>`;
   $("#gallery").scrollTop=top;
 }
 function decklist(btn){
@@ -223,7 +237,7 @@ function decklist(btn){
 }
 function openView(id){
   viewing=id;const c=CCG.cards[id],v=$("#view");
-  v.innerHTML=`${cardHtml(id)}<div class="lore"><b lang="sa">${c.sa}</b>${c.phil?`<br>${c.phil[L]}`:""}${c.shuka?`<em>${c.shuka[L]}</em>`:""}</div><div class="bar"><button type="button" data-hear>${t().hear}</button><button type="button" data-link>${t().link}</button><button type="button" data-close>${t().close}</button></div>`;
+   v.innerHTML=`${cardHtml(id,{full:true,tag:"article"})}<div class="lore">${c.phil?c.phil[L]:""}${c.shuka?`<em>${c.shuka[L]}</em>`:""}</div><div class="bar"><button type="button" data-hear>${t().hear}</button><button type="button" data-link>${t().link}</button><button type="button" data-close>${t().close}</button></div>`;
   v.classList.add("on");
   const card=v.querySelector(".tc");
   card.onpointermove=e=>{const r=card.getBoundingClientRect();card.style.transform=`perspective(900px) rotateX(${((e.clientY-r.top)/r.height-.5)*-18}deg) rotateY(${((e.clientX-r.left)/r.width-.5)*18}deg)`};
