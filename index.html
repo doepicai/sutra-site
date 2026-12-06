@@ -367,15 +367,19 @@ function renderDemo(){
 function renderDownload(){
   const t=I[L];
   el("#dl",OS.map(o=>{
-    const a=release&&release.assets.find(x=>x.name===o.file);
+    const setup=o.id==="windows"&&release?.assets.find(x=>x.name==="Sutra-windows-x64-setup.exe");
+    const file=setup?setup.name:o.file;
+    const a=setup||release?.assets.find(x=>x.name===file);
     const size=a?` · ${Math.round(a.size/1048576)} MB`:"";
-    return `<a class="os" href="https://github.com/${REPO}/releases/latest/download/${o.file}"><b>${o.name}</b><small>${o.req}${size}</small><span>${t.get}</span></a>`;
+    return `<a class="os" href="https://github.com/${REPO}/releases/latest/download/${file}"><b>${o.name}</b><small>${o.req}${setup?" · EXE":""}${size}</small><span>${t.get}</span></a>`;
   }).join(""));
   $("#dl-sub").textContent=t.dl_sub+(release?` ${release.tag_name}`:"");
 }
 function renderSteps(){
   el("#os-tabs",OS.map(o=>`<button type="button" role="tab" aria-selected="${o.id===osTab}" data-os="${o.id}">${o.name}</button>`).join(""));
-  el("#steps",I[L].steps[osTab].map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join(""));
+  const setup=osTab==="windows"&&release?.assets.some(x=>x.name==="Sutra-windows-x64-setup.exe");
+  const steps=setup?(L==="ru"?[["Скачайте установщик","Откройте Sutra-windows-x64-setup.exe."],["Установите Sutra","Выберите папку установки и при желании добавьте ярлык."],["Запустите игру","Sutra появится в меню «Пуск»."]]:[["Download Setup","Open Sutra-windows-x64-setup.exe."],["Install Sutra","Choose a location and optionally create a shortcut."],["Start the game","Sutra will appear in the Start menu."]]):I[L].steps[osTab];
+  el("#steps",steps.map(([h,p])=>`<div class="step"><h3>${h}</h3><p>${p}</p></div>`).join(""));
 }
 function render(){
   Cards.render(L);
@@ -421,7 +425,7 @@ document.addEventListener("click",e=>{
 $("#lang").onclick=()=>{L=L==="ru"?"en":"ru";store.set(L);render()};
 render();
 Cards.fromLink();
-fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.assets){release=r;renderDownload()}}).catch(()=>{});
+ fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r=>r.ok?r.json():null).then(r=>{if(r&&r.assets){release=r;renderDownload();renderSteps()}}).catch(()=>{});
 </script>
 </body>
 </html>
