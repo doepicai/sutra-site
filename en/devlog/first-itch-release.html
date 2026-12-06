@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sutra Devlog #1: From a Pinch of Salt to a Card Game</title>
+<meta name="description" content="The story of Sutra’s first itch.io build, from the Forest Teachings dioramas to Shastrartha card duels and release 2.1.3.">
+<link rel="canonical" href="https://sutra.doepic.ai/en/devlog/first-itch-release.html">
+<link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/first-itch-release.html">
+<link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/first-itch-release.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://sutra.doepic.ai/en/devlog/first-itch-release.html">
+<meta property="og:title" content="Sutra Devlog #1: From a Pinch of Salt to a Card Game">
+<meta property="og:description" content="Two strands, four prototypes, and the first release of Sutra on itch.io.">
+<meta property="og:image" content="https://sutra.doepic.ai/img/social.jpg">
+<meta property="article:published_time" content="2026-12-06">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17101f">
+<link rel="icon" type="image/png" href="../../img/favicon.png">
+<link rel="stylesheet" href="../../devlog/devlog.css">
+</head>
+<body>
+<nav class="topnav" aria-label="Main navigation">
+  <div class="wrap">
+    <a class="brand" href="../../index.html?lang=en"><img class="mark" src="../../img/icon-512.png" alt="" width="56" height="56"><img class="word-mark" src="../../img/wordmark.webp" alt="Sutra" width="144" height="60"></a>
+    <div class="menu">
+      <a href="../../index.html?lang=en#ccg">Card Game</a>
+      <a href="./">Devlog</a>
+      <a href="../../index.html?lang=en#download">Download</a>
+    </div>
+    <a class="lang" href="../../devlog/first-itch-release.html" hreflang="ru" lang="ru" aria-label="Читать по-русски">RU</a>
+  </div>
+</nav>
+<header class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../index.html?lang=en">Sutra</a><span aria-hidden="true">/</span>
+      <a href="./">Devlog</a><span aria-hidden="true">/</span>
+      <span aria-current="page">First itch.io release</span>
+    </nav>
+    <div class="article-meta"><time datetime="2026-12-06">Dec 6, 2026</time><span class="badge">Game Design · 2.1.3</span></div>
+    <h1>Sutra Devlog #1: From a Pinch of Salt to a Card Game</h1>
+    <p class="lead">The first playable chapter of Sutra had no card duels. It had a glass of water, a pinch of salt, and a question: if you can no longer see the salt, has it disappeared?</p>
+  </div>
+</header>
+<main class="article-wrap">
+  <article class="prose">
+    <p>Sutra began as an experiment in making Indian philosophy something you could explore by doing. This devlog follows that experiment from the Forest Teachings prototype to <strong>version 2.1.3</strong>, the first build for itch.io.</p>
+
+    <h2>1. Two strands, one topic</h2>
+    <p>Early Sutra gave every topic two strands: <strong>Word</strong> and <strong>Thought</strong>. In Word, you meet a Sanskrit term in Devanagari and romanization, hear it spoken, and try a writing or sound exercise. In Thought, you meet an idea through a story, an interactive scene, or an argument. Complete both strands and they tie into a knot along the River of Knowledge.</p>
+    <p>A word is easier to remember when you have somewhere to use it. An idea is easier to discuss when you have something concrete to point to. The Sandhi Forge puts that principle into practice: you try joining sounds as if you were fitting two pieces of metal together, and the forge immediately shows whether the join works.</p>
+
+    <h2>2. Forest Teachings: the first playable chapter</h2>
+    <p>The early build of Forest Teachings had five topics, a play about Nachiketas, and three dioramas. Each diorama used a different action to make an abstract question tangible.</p>
+    <ul>
+      <li><strong>Salt in Water.</strong> Dissolve the salt and sample the water from different sides. The teaching from the Chandogya Upanishad starts with a simple observation: something can be present even when you cannot see it.</li>
+      <li><strong>Chariot of Reason.</strong> Steer the horses and feel the difference between an impulse and what directs it. The chariot image from the Katha Upanishad becomes a problem of control you can try for yourself.</li>
+      <li><strong>The Lamp and the Rope.</strong> Move the light and watch what looked like a snake resolve into a rope. The scene draws on a later Advaita example, placed alongside the Upanishadic stories as another perspective.</li>
+    </ul>
+    <p>In the play, Nachiketas visits Yama. The scene turns on why he keeps asking his question when he is offered an easier choice. The plays are adaptations of their sources, and invented dialogue is marked as reconstruction in the game.</p>
+    <figure class="shot">
+      <img src="../../img/screens/play.webp" alt="Nachiketas and another character beneath a golden arch in Sutra’s theater scene" loading="lazy">
+      <figcaption>The play gives the question a person and a setting. The diorama lets you test a related idea yourself.</figcaption>
+    </figure>
+
+    <h2>3. Four prototypes and the case for cards</h2>
+    <p>As more topics appeared along the river, we needed an activity players could return to between scenes. We built four playable prototypes in the same illustrated style.</p>
+    <ol>
+      <li><strong>Tactical card RPG.</strong> A short route, cards based on the dioramas, and synergies between the three gunas tested whether a scene could become a move.</li>
+      <li><strong>2D adventure at the ghat.</strong> You guide Nachiketas and Shuka through a courtyard, using the lamp and facing a trial at Yama’s gate.</li>
+      <li><strong>River Odyssey.</strong> You steer a lotus boat and collect Sanskrit seals, turning the journey along the river into an activity in its own right.</li>
+      <li><strong>Collectible card duel.</strong> Creatures, spells, and a growing mana pool give a philosophical debate a structure of moves and responses.</li>
+    </ol>
+    <p>The courtyard and river prototypes made movement satisfying, but adapting each new topic that way meant building another level. A card can introduce a parable or character within rules the player already knows. Its name and illustration connect it to a chapter, and its effect gives that connection a role at the table. The duel became the activity players could return to across chapters; the dioramas and plays remained where those ideas first come to life.</p>
+
+    <h2>4. How a debate became a tactical duel</h2>
+    <p>In <strong>Shastrartha</strong>, you can win by reducing your opponent’s health to zero or by collecting three distinct pramanas: <em>pratyaksha</em> (perception), <em>anumana</em> (inference), and <em>shabda</em> (verbal testimony). Different schools recognized different sources of knowledge. Sutra uses this set of three as a victory condition.</p>
+    <p>The two routes change how you spend mana. You might use it to put more pressure on the board, or play a card that gets you closer to the third pramana and leaves less mana to answer your opponent. Which choice makes sense depends on both the board and the sources of knowledge you have already collected.</p>
+    <p>Outside duels you can inspect illustrated cards, read about their ideas, and open themed packs. Three collections trace the early river: <strong>The Source</strong>, <strong>The Vedic Dawn</strong>, and <strong>the Upanishads</strong>. Bardo has a second role in the language lessons, where you return to words that are due for review.</p>
+    <figure class="shot">
+      <img src="../../img/screens/ccg_duel.webp" alt="The Shastrartha duel board, with health, mana, and cards in hand" loading="lazy">
+      <figcaption>Every turn asks how much to commit to the board and whether there’s time to pursue another pramana.</figcaption>
+    </figure>
+
+    <h2>5. What’s in the first itch.io build?</h2>
+    <p><strong>Version 2.1.3</strong> brings together the River of Knowledge, staged stories, interactive dioramas, language exercises, and card duels. It restores ten topic illustrations in The Source and The Vedic Dawn, refreshes the presentation of the Modern Age, and adds three bilingual topics in the Ocean section, whose river delta is animated.</p>
+    <p>For a short first route, open Nachiketas’s story, try a Forest Teachings diorama, then play a duel and see whether you can collect all three pramanas. You can start without knowing Sanskrit. Sutra is free, with English and Russian interfaces. <a href="https://github.com/doepicai/sutra-site/releases/tag/v2.1.3">The release includes a Windows x64 installer, a portable Windows ZIP, and an Android APK.</a></p>
+    <p>Generative tools were used for illustrations and music, and assisted with text and translations. Sanskrit recordings use a synthetic Hindi voice, and the learning materials have not yet been reviewed by a specialist. If you spot a pronunciation, translation, or interpretation issue, the topic name and a specific example are especially helpful.</p>
+
+    <h2>What would you tell us after your first session?</h2>
+    <p>Where did an idea first click for you: in a play, in a diorama, or at the card table? And when did choosing between damage and a pramana first feel like a real decision? Those two moments help us see where the connection between story and play is working and where it needs more attention.</p>
+    <nav class="article-nav" aria-label="Next steps">
+      <a class="btn s" href="./">All devlogs</a>
+      <a class="btn p" href="https://arsenikt.itch.io/sutra">Get Sutra on itch.io</a>
+    </nav>
+  </article>
+</main>
+<footer><div class="wrap">Sutra · Sanskrit and the thought of India · <a href="https://doepic.ai/">doepic.ai</a></div></footer>
+</body>
+</html>

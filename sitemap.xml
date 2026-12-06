@@ -10,14 +10,14 @@
   </url>
   <url>
     <loc>https://sutra.doepic.ai/devlog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/"/>
   </url>
   <url>
     <loc>https://sutra.doepic.ai/en/devlog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/"/>
@@ -91,5 +91,17 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/from-four-probes-to-ccg.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sutra.doepic.ai/en/devlog/from-four-probes-to-ccg.html"/>
+  </url>
+  <url>
+    <loc>https://sutra.doepic.ai/devlog/first-itch-release.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/first-itch-release.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/first-itch-release.html"/>
+  </url>
+  <url>
+    <loc>https://sutra.doepic.ai/en/devlog/first-itch-release.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/devlog/first-itch-release.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/en/devlog/first-itch-release.html"/>
   </url>
 </urlset>
