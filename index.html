@@ -276,7 +276,10 @@ footer a{margin:0 8px;display:inline-block}
 const REPO="doepicai/sutra-site";
 const OS=[
  {id:"android",name:"Android",file:"Sutra-android.apk",req:"Android 5+ · APK"},
- {id:"windows",name:"Windows",file:"Sutra-windows-x64.zip",req:"Windows 10/11 · x64"}
+ {id:"windows",name:"Windows",file:"Sutra-windows-x64.zip",req:"Windows 10/11 · x64"},
+ {id:"macos",name:"macOS",file:"Sutra-macos.dmg",req:"macOS 10.15+ · DMG"},
+ {id:"ios",name:"iOS",file:"Sutra-ios.ipa",req:"iOS 13+ · IPA (sideload)"},
+ {id:"linux",name:"Linux",file:"Sutra-linux-x64.tar.gz",req:"Linux x64 · GTK 3"}
 ];
 const SCREENS=["ccg_duel","sanctuary","wiki_puthis","deck_3d","card_probes","probes_hub","river","topic","words","forge","play","chariot","salt","wheel","elephant","dancer","lotus","loom","moth","lens","charkha","mirror"];
 const C=DATA.counts;
@@ -308,7 +311,10 @@ ru:{n_decks:"Колоды",n_packs:"Паки",n_puzzles:"Задачи",n_library
  k_plays:"Театр",plays_h:"Спектакли",plays_p:"Реконструкции по мотивам текстов и споров. Где разговор сочинён, это сказано прямо в спектакле.",
  k_dl:"Скачать",dl_h:"Взять с собой",dl_sub:"Бесплатно.",get:"Скачать",notes:"Что нового и все файлы",
  steps:{android:[["Скачайте APK","Откройте эту страницу на телефоне и нажмите «Скачать»."],["Разрешите установку","Android спросит, можно ли ставить приложения из браузера. Разрешите для этой установки."],["Назовите себя","Приложение напишет ваше имя деванагари и откроет реку."]],
-  windows:[["Скачайте ZIP","Портативная сборка для Windows 10/11 (x64)."],["Распакуйте","Распакуйте весь архив в любую папку."],["Запустите sutra.exe","Если появится SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае»: сборка не подписана."]]},
+  windows:[["Скачайте ZIP","Портативная сборка для Windows 10/11 (x64)."],["Распакуйте","Распакуйте весь архив в любую папку."],["Запустите sutra.exe","Если появится SmartScreen, нажмите «Подробнее», затем «Выполнить в любом случае»: сборка не подписана."]],
+  macos:[["Скачайте DMG","Откройте Sutra-macos.dmg и перетащите Sutra в «Программы»."],["Первый запуск","Сборка не подписана: щёлкните Sutra правой кнопкой и выберите «Открыть»."],["Разрешите микрофон","По желанию: некоторые игры слышат голос, звук не сохраняется."]],
+  ios:[["Скачайте IPA","Неподписанный файл для установки через AltStore или Sideloadly."],["Установите","Подпишите своим Apple ID в AltStore/Sideloadly и поставьте на iPhone или iPad."],["Доверьте разработчику","Настройки → Основные → VPN и управление устройством → ваш Apple ID."]],
+  linux:[["Скачайте архив","Сборка для Linux x64 (GTK 3, GStreamer для звука)."],["Распакуйте","mkdir ~/sutra && tar -xzf Sutra-linux-x64.tar.gz -C ~/sutra"],["Запустите","~/sutra/sutra"]]},
  k_faq:"Вопросы",faq_h:"Коротко о главном",
  faq:[["Нужно ли знать санскрит заранее?","Нет. Слова даются понемногу, с чтением латиницей, переводом и голосом."],["Нужен ли интернет?","Нет, уроки, графика, музыка и голос лежат внутри приложения."],["Зачем приложению микрофон?","Для нескольких необязательных игр, где слышны долгота и ровность звука. Звук не сохраняется, речь не распознаётся. Микрофон можно отключить сразу или в настройках."],["Насколько точны тексты?","Тексты, переводы и картинки создавались с помощью ИИ и пока не проверены специалистом. Возможны ошибки в датах, цитатах и санскрите. Санскрит читает голос хинди. Для учёбы и ссылок сверяйтесь с источниками."],["Есть ли версия для iPhone?","Пока нет: только Android и Windows."],["Windows пишет, что не хватает MSVCP140.dll","Установите «Microsoft Visual C++ Redistributable» (x64) с сайта Microsoft."],["Sutra пишет, что не хватает файлов игры","Архив распаковался не полностью. Распакуйте ZIP целиком заново в новую папку и не запускайте sutra.exe прямо из архива."]],
  k_don:"Поддержка",don_h:"Поддержать проект",don_p:"Sutra бесплатна. Если хотите помочь ей расти, вот адреса. Проверьте сеть перед отправкой.",copy:"Копировать",copied:"Скопировано",
@@ -340,7 +346,10 @@ en:{n_decks:"Decks",n_packs:"Packs",n_puzzles:"Puzzles",n_library:"Cards",n_scre
  k_plays:"Theater",plays_h:"Plays",plays_p:"Reconstructions inspired by texts and disputes. Where a conversation is invented, the play says so.",
  k_dl:"Download",dl_h:"Take it with you",dl_sub:"Free.",get:"Download",notes:"Release notes and all files",
  steps:{android:[["Download the APK","Open this page on your phone and tap Download."],["Allow the install","Android asks whether your browser may install apps. Allow it for this install."],["Say your name","The app writes it in Devanagari and opens the river."]],
-  windows:[["Download the ZIP","A portable build for Windows 10/11 (x64)."],["Unpack it","Extract the whole archive into any folder."],["Run sutra.exe","If SmartScreen appears, choose “More info”, then “Run anyway”: the build is not signed."]]},
+  windows:[["Download the ZIP","A portable build for Windows 10/11 (x64)."],["Unpack it","Extract the whole archive into any folder."],["Run sutra.exe","If SmartScreen appears, choose “More info”, then “Run anyway”: the build is not signed."]],
+  macos:[["Download the DMG","Open Sutra-macos.dmg and drag Sutra into Applications."],["First launch","The build is not signed: right-click Sutra and choose Open."],["Allow the microphone","Optional: some games hear your voice; nothing is recorded."]],
+  ios:[["Download the IPA","An unsigned file to install with AltStore or Sideloadly."],["Install it","Sign it with your Apple ID in AltStore/Sideloadly and install on iPhone or iPad."],["Trust the developer","Settings → General → VPN & Device Management → your Apple ID."]],
+  linux:[["Download the archive","A build for Linux x64 (GTK 3, GStreamer for sound)."],["Unpack it","mkdir ~/sutra && tar -xzf Sutra-linux-x64.tar.gz -C ~/sutra"],["Run it","~/sutra/sutra"]]},
  k_faq:"FAQ",faq_h:"The essentials",
  faq:[["Do I need to know Sanskrit already?","No. Words come a few at a time, with romanisation, translation and voice."],["Do I need the internet?","No, lessons, art, music and voice are inside the app."],["Why does it ask for the microphone?","For a few optional games that listen to the length and steadiness of your voice. Nothing is stored and no speech is recognised. You can turn it off at the first launch or in settings."],["How accurate are the texts?","Texts, translations and pictures were made with the help of AI and have not yet been checked by a specialist. Dates, quotations and Sanskrit may contain errors. Sanskrit is read by a Hindi voice. Check the sources before you rely on them."],["Is there an iPhone version?","Not yet: Android and Windows only."],["Windows says MSVCP140.dll is missing","Install the Microsoft Visual C++ Redistributable (x64) from Microsoft."],["Sutra says game files are missing","The archive did not unpack completely. Extract the whole ZIP again into a new folder and do not run sutra.exe from inside the archive."]],
  k_don:"Support",don_h:"Support the project",don_p:"Sutra is free. If you want to help it grow, here are the addresses. Check the network before sending.",copy:"Copy",copied:"Copied",
@@ -351,7 +360,7 @@ const el=(s,h)=>{$(s).innerHTML=h};
 const store={get:()=>{try{return localStorage.getItem("lang")}catch{return null}},set:v=>{try{localStorage.setItem("lang",v)}catch{}}};
 let L=new URLSearchParams(location.search).get("lang")||store.get()||(/^(ru|be|uk|kk|ky|tg)/i.test(navigator.language)?"ru":"en");
 if(L!=="en")L="ru";
-let demo="forge",osTab=/Windows/.test(navigator.userAgent)?"windows":"android",release=null,ingot=0,heard=null,audio=null;
+let demo="forge",osTab=/Windows/.test(navigator.userAgent)?"windows":/iPhone|iPad/.test(navigator.userAgent)?"ios":/Mac OS X/.test(navigator.userAgent)?"macos":/Linux x86/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent)?"linux":"android",release=null,ingot=0,heard=null,audio=null;
 
 function renderDemo(){
   const t=I[L];
