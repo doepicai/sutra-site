@@ -54,7 +54,7 @@ const t=()=>T[L];
      return `<${tag}${tag==="button"?' type="button"':""} class="tc tc-full ${c.rarity}" ${attr}>
        <span class="card-head"><span class="nm">${c.name[L]}</span><span class="card-mana" title="${x.cost}"><img src="${img("ccg_mana_bead")}" alt="${x.cost}">${c.cost}</span></span>
        <span class="pic" style="background-image:url(${img(c.art)})"></span>
-       <span class="card-type">${x[c.kind]} · ${x[c.rarity]} · ${x[c.darshana]}<b lang="sa">${c.sa}</b></span>
+       <span class="card-type">${[x[c.kind],x[c.rarity],x[c.darshana]].filter(Boolean).join(" · ")}<b lang="sa">${c.sa}</b></span>
        <span class="card-rules">${c.kw.length?`<span class="card-keywords">${c.kw.map(k=>x[k]||k).join(" · ")}</span>`:""}<span class="tx">${c.desc[L]}</span>${pr}</span>
        ${stats?`<span class="card-stats">${stats}</span>`:""}</${tag}>`;
    }
@@ -109,7 +109,7 @@ function draw5(){
 function packs(){
   const s=setOf(packSet),p=s.packs[pack];
   let table;
-  if(!pulls)table=`<div class="wrapper" id="wrapper"><div class="body"><img src="${img(p.art)}" alt="${p.title[L]}"></div><div class="strip"><img src="${img(p.art)}" alt=""></div><span class="cut"></span></div><p>${t().swipe}</p><button type="button" class="btn set" data-tear>${t().tear}</button>`;
+  if(!pulls)table=`<div class="wrapper" id="wrapper"><div class="body"><img src="${img(p.art)}" alt="${p.title[L]}"></div><div class="strip"><img src="${img(p.art)}" alt=""></div><span class="cut"></span></div><button type="button" class="btn set" data-tear>${t().tear}</button>`;
    else table=`<div class="pulls">${pulls.map((id,i)=>`<button type="button" class="flip ${CCG.cards[id].rarity}${flipped.has(i)?" up":""}" data-flip="${i}" style="animation-delay:${i*.09}s"><span class="flip-in"><span class="tc cb"></span>${cardHtml(id,{full:true,tag:"span"})}</span></button>`).join("")}</div><p>${t().tap}</p><div class="bar"><button type="button" data-flip-all>${t().flipAll}</button><button type="button" data-again>${t().again}</button></div>`;
   $("#packs-box").innerHTML=`<div class="pick">${CCG.sets.map(x=>`<button type="button" data-pset="${x.id}" aria-pressed="${x.id===packSet}">${x.name[L].split(":")[0]}</button>`).join("")}</div>
   <div class="boosters">${s.packs.map((x,i)=>`<button type="button" data-pack="${i}" aria-pressed="${i===pack}"><img src="${img(x.art)}" alt="" loading="lazy"><span>${x.title[L].replace(/^[^:]+:\s*/,"")}</span></button>`).join("")}</div>
