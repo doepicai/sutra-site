@@ -1,8 +1,9 @@
 // The card game on the front page: altar of boxes, pack ritual, puzzles, library.
+const ruN=(n,a,b,c)=>n+" "+(n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
 const T={
-ru:{h1:"<em>Карточная игра</em>, где побеждают не только ударом",lead:"Три колоды в стиле ожившей миниатюры: Исток, Рассвет Вед и Упанишады. Бесплатно, без покупных паков. Сорвите печать с коробки.",
+ru:{h1:"<em>Карточная игра</em>, где побеждают не только ударом",lead:"Одиннадцать наборов по эпохам индийской мысли, от Хараппы до Ганди. Кроме победы уроном есть победа знанием: соберите три Праманы. Бесплатно, без покупных паков. Сорвите печать с коробки.",
  cta:"Скачать игру",unseal:"Сорвать печать",rip:"Вскрыть пак",solve:"Решить задачу",all:"Все карты набора",cards:"карты",
- chips:["3 колоды по 24 карты","15 паков рассказов",n=>n+" уникальных карт","3 задачи в браузере","Без доната"],
+ chips:[n=>ruN(CCG.sets.length,"набор","набора","наборов"),n=>ruN(n,"карта","карты","карт"),n=>ruN(CCG.sets.reduce((a,s)=>a+s.packs.length,0),"пак","пака","паков")+" рассказов","3 задачи в браузере","Без доната"],
  pk:"Ритуал печати",ph:"Вскройте пак прямо здесь",pp:"Выберите набор и рассказ, затем проведите по верхней кромке пака. Свечение из-под рубашки выдаёт редкую карту.",
  swipe:"Проведите по пунктиру или нажмите кнопку",tear:"Разорвать",flipAll:"Открыть все",again:"Ещё пак",tap:"Нажимайте на карты, чтобы перевернуть",owned:(a,b)=>`Ваша коллекция: ${a} из ${b}`,
  dk:"Задачи дуэли",dh:"Победите, не нанеся удара",dp:"Кроме урона есть второй путь: собрать три Праманы, три способа верного знания. Три задачи на один ход, по одной на колоду.",
@@ -13,9 +14,9 @@ ru:{h1:"<em>Карточная игра</em>, где побеждают не т�
  gk:"Открытая библиотека",gh:"Все карты на ладони",gp:"Фильтры, кривая маны и осмотр каждой карты. Ссылкой на любую можно поделиться.",
  allSets:"Все наборы",types:{all:"Все",minion:"Существа",spell:"Заклинания",rare:"Редкие"},deckOnly:"Только колода",copyList:"Копировать колоду",listDone:"Список скопирован",
  shown:n=>`Показано: ${n}`,close:"Закрыть",link:"Ссылка на карту",hear:"Услышать",got:"в коллекции"},
-en:{h1:"A <em>card game</em> where a blow is not the only way to win",lead:"Three decks in a living-miniature style: the Source, the Vedic Dawn and the Upanishads. Free, with no packs for sale. Break the seal on a box.",
+en:{h1:"A <em>card game</em> where a blow is not the only way to win",lead:"Eleven sets across the eras of Indian thought, from Harappa to Gandhi. Besides winning by damage you can win by knowledge: gather three Pramanas. Free, with no packs for sale. Break the seal on a box.",
  cta:"Download the game",unseal:"Break the seal",rip:"Open a pack",solve:"Solve the puzzle",all:"All cards of the set",cards:"cards",
- chips:["3 decks of 24 cards","15 story packs",n=>n+" unique cards","3 puzzles in the browser","No purchases"],
+ chips:[n=>CCG.sets.length+" sets",n=>n+" cards",n=>CCG.sets.reduce((a,s)=>a+s.packs.length,0)+" story packs","3 puzzles in the browser","No purchases"],
  pk:"The seal ritual",ph:"Open a pack right here",pp:"Pick a set and a story, then swipe along the top edge of the pack. A glow under the card back gives away a rare one.",
  swipe:"Swipe along the dotted edge, or use the button",tear:"Tear open",flipAll:"Reveal all",again:"Another pack",tap:"Tap the cards to flip them",owned:(a,b)=>`Your collection: ${a} of ${b}`,
  dk:"Duel puzzles",dh:"Win without striking a blow",dp:"Besides damage there is a second road: gather three Pramanas, three means of true knowledge. Three one-turn puzzles, one per deck.",
@@ -25,7 +26,20 @@ en:{h1:"A <em>card game</em> where a blow is not the only way to win",lead:"Thre
  solved:"solved",trophy:"All three puzzles solved. This seal is yours.",save:"Save the seal",share:"Share",copied:"Link copied",seal:["Three decks mastered","Puzzles solved: 3 of 3"],
  gk:"Open library",gh:"Every card in the palm of your hand",gp:"Filters, mana curve and a close look at each card. Any card has a link you can share.",
  allSets:"All sets",types:{all:"All",minion:"Creatures",spell:"Spells",rare:"Rare"},deckOnly:"Deck only",copyList:"Copy decklist",listDone:"Decklist copied",
- shown:n=>`Showing: ${n}`,close:"Close",link:"Link to card",hear:"Hear it",got:"collected"}
+ shown:n=>`Showing: ${n}`,close:"Close",link:"Link to card",hear:"Hear it",got:"collected"},
+hi:{h1:"एक <em>कार्ड खेल</em> जहाँ केवल प्रहार से नहीं जीता जाता",lead:"भारतीय विचार के युगों में ग्यारह सेट, हड़प्पा से गांधी तक। क्षति से जीत के अलावा ज्ञान से भी जीत सकते हैं: तीन प्रमाण जुटाइए। मुफ़्त, बिकाऊ पैक के बिना। डिब्बे की मुहर तोड़िए।",
+ cta:"खेल डाउनलोड करें",unseal:"मुहर तोड़ें",rip:"पैक खोलें",solve:"पहेली हल करें",all:"सेट के सभी कार्ड",cards:"कार्ड",
+ chips:[n=>CCG.sets.length+" सेट",n=>n+" कार्ड",n=>CCG.sets.reduce((a,s)=>a+s.packs.length,0)+" कथा पैक","ब्राउज़र में 3 पहेलियाँ","कोई ख़रीदारी नहीं"],
+ pk:"मुहर का अनुष्ठान",ph:"यहीं एक पैक खोलिए",pp:"सेट और कथा चुनिए, फिर पैक के ऊपरी किनारे पर स्वाइप कीजिए। कार्ड की पीठ के नीचे की चमक दुर्लभ कार्ड का पता देती है।",
+ swipe:"बिंदीदार किनारे पर स्वाइप करें, या बटन दबाएँ",tear:"फाड़कर खोलें",flipAll:"सब खोलें",again:"एक और पैक",tap:"पलटने के लिए कार्डों पर टैप करें",owned:(a,b)=>`आपका संग्रह: ${b} में से ${a}`,
+ dk:"द्वंद्व पहेलियाँ",dh:"बिना प्रहार के जीतिए",dp:"क्षति के अलावा दूसरा रास्ता भी है: तीन प्रमाण जुटाइए, सच्चे ज्ञान के तीन साधन। एक चाल की तीन पहेलियाँ, हर डेक की एक।",
+ pr:[["प्रत्यक्ष","प्रत्यक्ष","सीधा अनुभव"],["अनुमान","अनुमान","निष्कर्ष"],["शब्द","शब्द","साक्ष्य"]],
+ foeHp:"स्वास्थ्य",mana:"मना",power:"नायक की शक्ति: 1 क्षति (2 मना)",reset:"फिर से शुरू करें",hint:"संकेत",self:"इसी प्राणी पर",cancel:"रद्द करें",
+ how:"हाथ के किसी कार्ड या तैयार प्राणी पर टैप करें, फिर लक्ष्य पर। पूरी चाल आपकी है: प्रतिद्वंद्वी उत्तर नहीं देता।",win:"विजय!",winP:"ज्ञान से विजय!",stuck:"कोई चाल नहीं बची। फिर से शुरू करें।",
+ solved:"हल हुई",trophy:"तीनों पहेलियाँ हल हो गईं। यह मुहर आपकी है।",save:"मुहर सहेजें",share:"साझा करें",copied:"लिंक कॉपी हुआ",seal:["तीनों डेक जीते","हल पहेलियाँ: 3 में से 3"],
+ gk:"खुला पुस्तकालय",gh:"हर कार्ड आपकी हथेली पर",gp:"फ़िल्टर, मना वक्र और हर कार्ड को पास से देखना। किसी भी कार्ड का लिंक साझा किया जा सकता है।",
+ allSets:"सभी सेट",types:{all:"सभी",minion:"प्राणी",spell:"मंत्र",rare:"दुर्लभ"},deckOnly:"केवल डेक",copyList:"डेक सूची कॉपी करें",listDone:"डेक सूची कॉपी हुई",
+ shown:n=>`दिखाए गए: ${n}`,close:"बंद करें",link:"कार्ड का लिंक",hear:"सुनें",got:"संग्रह में"}
 };
 const Cards=(()=>{
 const $=s=>document.querySelector(s);
@@ -41,7 +55,8 @@ const t=()=>T[L];
  const img=name=>`img/sets/${name}.webp`;
  const cardLabels={
    ru:{minion:"Существо",spell:"Заклинание",common:"Обычная",rare:"Редкая",sutra:"Сутра",sankhya:"Санкхья",nyaya:"Ньяя",vedanta:"Веданта",taunt:"Страж",charge:"Рывок",battlecry:"Клич",deathrattle:"Последний вздох",divineShield:"Щит Света",lifesteal:"Живая связь",attack:"Атака",health:"Здоровье",cost:"Мана"},
-   en:{minion:"Creature",spell:"Spell",common:"Common",rare:"Rare",sutra:"Sutra",sankhya:"Sankhya",nyaya:"Nyaya",vedanta:"Vedanta",taunt:"Taunt",charge:"Charge",battlecry:"Battlecry",deathrattle:"Deathrattle",divineShield:"Divine Shield",lifesteal:"Lifesteal",attack:"Attack",health:"Health",cost:"Mana"}
+   en:{minion:"Creature",spell:"Spell",common:"Common",rare:"Rare",sutra:"Sutra",sankhya:"Sankhya",nyaya:"Nyaya",vedanta:"Vedanta",taunt:"Taunt",charge:"Charge",battlecry:"Battlecry",deathrattle:"Deathrattle",divineShield:"Divine Shield",lifesteal:"Lifesteal",attack:"Attack",health:"Health",cost:"Mana"},
+   hi:{minion:"प्राणी",spell:"मंत्र",common:"सामान्य",rare:"दुर्लभ",sutra:"सूत्र",sankhya:"सांख्य",nyaya:"न्याय",vedanta:"वेदांत",taunt:"रक्षक",charge:"धावा",battlecry:"रणनाद",deathrattle:"अंतिम साँस",divineShield:"प्रकाश की ढाल",lifesteal:"जीवन बंधन",attack:"आक्रमण",health:"स्वास्थ्य",cost:"मना"}
  };
 
  function cardHtml(id,{m,cls="",attr="",full=false,tag="button"}={}){
@@ -68,10 +83,12 @@ function say(id){
 function theme(id){document.body.dataset.set=id}
 
 /* Altar */
+const HERO=3;
 function altar(){
-  $("#altar").innerHTML=CCG.sets.map(s=>`<button type="button" class="slot${set===s.id?" on open":""}" data-box="${s.id}" aria-label="${t().unseal}: ${s.name[L]}">
+  $("#shelf").innerHTML=CCG.sets.slice(HERO).map(s=>`<button type="button" class="spine${set===s.id?" on":""}" data-box="${s.id}" aria-label="${t().unseal}: ${s.name[L]}"><span class="spine-art" style="background-image:url(${img(s.box)})"></span><span class="spine-name">${s.name[L].split(":")[0]}</span><small>${L==="ru"?ruN(s.deck.length,"карта","карты","карт"):s.deck.length+" "+t().cards}</small></button>`).join("");
+  $("#altar").innerHTML=CCG.sets.slice(0,HERO).map(s=>`<button type="button" class="slot${set===s.id?" on open":""}" data-box="${s.id}" aria-label="${t().unseal}: ${s.name[L]}">
   <span class="box"><span class="face back" style="background-image:url(${img(s.box)})"></span><span class="face side left" style="background-image:url(${img(s.spine)})"></span><span class="face side right" style="background-image:url(${img(s.spine)})"></span><span class="face top"></span>
-  <span class="face front" style="background-image:url(${img(s.box)})">${L==="ru"?`<img class="title" src="${img(s.title)}" alt="">`:`<span class="plate">${s.name.en.split(":")[0]}</span>`}<span class="count">${s.deck.length} ${t().cards}</span><span class="foil"></span><span class="seal"><i></i><i></i></span></span></span>
+  <span class="face front" style="background-image:url(${img(s.box)})">${L==="ru"?`<img class="title" src="${img(s.title)}" alt="">`:`<span class="plate">${s.name.en.split(":")[0]}</span>`}<span class="count">${L==="ru"?ruN(s.deck.length,"карта","карты","карт"):s.deck.length+" "+t().cards}</span><span class="foil"></span><span class="seal"><i></i><i></i></span></span></span>
   <span class="plinth"></span><span class="slot-name">${s.name[L].split(":")[0]}</span><span class="slot-sa" lang="sa">${s.sa}</span></button>`).join("");
   setInfo();
 }
@@ -85,8 +102,8 @@ function setInfo(){
 }
 function openBox(id){
   set=set===id?null:id;
-  if(set){theme(set);packSet=set;pack=0;pulls=null;gSet=set;gCost=null;pz=PUZZLES.findIndex(p=>p.id===set);startPuzzle()}
-  document.querySelectorAll(".slot").forEach(n=>n.classList.remove("on","open"));
+  if(set){theme(set);packSet=set;pack=0;pulls=null;gSet=set;gCost=null;const i=PUZZLES.findIndex(p=>p.id===set);if(i>=0){pz=i;startPuzzle()}}
+  document.querySelectorAll(".slot,.spine").forEach(n=>n.classList.remove("on","open"));
   if(set)$(`[data-box="${set}"]`).classList.add("on","open");
   setInfo();packs();gallery();
 }
@@ -203,7 +220,7 @@ function drawSeal(){
   });
 }
 async function shareSeal(btn){
-  const url="https://sutra.doepic.ai/"+(L==="en"?"?lang=en":"")+"#puzzles";
+  const url="https://sutra.doepic.ai/"+(L!=="ru"?"?lang="+L:"")+"#puzzles";
   const blob=await new Promise(r=>$("#seal").toBlob(r,"image/png"));
   const file=new File([blob],"sutra-seal.png",{type:"image/png"});
   if(navigator.canShare&&navigator.canShare({files:[file]}))return navigator.share({files:[file],text:t().seal[0],url}).catch(()=>{});
@@ -257,7 +274,7 @@ document.addEventListener("click",e=>{
   let b;const q=s=>(b=e.target.closest(s));
   if(q("#view")){
     if(e.target.closest("[data-hear]"))say(viewing);
-    else if(e.target.closest("[data-link]"))copy(`https://sutra.doepic.ai/?${L==="en"?"lang=en&":""}card=${viewing}`,e.target.closest("button"),t().copied);
+    else if(e.target.closest("[data-link]"))copy(`https://sutra.doepic.ai/?${L!=="ru"?"lang="+L+"&":""}card=${viewing}`,e.target.closest("button"),t().copied);
     else if(e.target.closest("[data-close]")||e.target.id==="view")closeView();
   }
   else if(q("[data-box]"))openBox(b.dataset.box);
