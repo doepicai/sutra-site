@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sutra: карточная игра по философии Индии</title>
-<meta name="description" content="Sutra: бесплатная коллекционная карточная игра в стиле индийской миниатюры. Три колоды, паки, задачи в браузере и победа тремя Праманами. Android и Windows.">
+<meta name="description" content="Sutra: бесплатная коллекционная карточная игра в стиле индийской миниатюры. Одиннадцать наборов по эпохам философии Индии, паки и задачи прямо в браузере, победа уроном или тремя Праманами. Android, Windows, macOS, iOS и Linux.">
 <link rel="canonical" href="https://sutra.doepic.ai/">
 <link rel="alternate" hreflang="ru" href="https://sutra.doepic.ai/">
 <link rel="alternate" hreflang="en" href="https://sutra.doepic.ai/?lang=en">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sutra.doepic.ai/">
 <meta property="og:title" content="Sutra: карточная игра, где побеждают не только ударом">
-<meta property="og:description" content="Три колоды · паки и задачи прямо в браузере · бесплатно, Android и Windows">
+<meta property="og:description" content="11 наборов · паки и задачи прямо в браузере · бесплатно, без покупных паков">
 <meta property="og:image" content="https://sutra.doepic.ai/img/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#17101f">
@@ -194,6 +194,7 @@ footer a{margin:0 8px;display:inline-block}
   <h1 data-c="h1"></h1>
   <p class="lead" data-c="lead"></p>
   <div class="altar" id="altar"></div>
+  <div class="shelf" id="shelf"></div>
   <div class="fan-out" id="fan"></div>
   <div class="set-info" id="set-info"></div>
   <div class="chips" id="chips"></div>
@@ -216,16 +217,22 @@ footer a{margin:0 8px;display:inline-block}
   <div id="library-box"></div>
 </div></section>
 
+<section id="modes"><div class="wrap">
+  <h2 data-t="modes_h"></h2><p class="sub" data-t="modes_p"></p>
+  <div class="feats" id="modes-list"></div>
+</div></section>
+
+<section id="screens"><div class="wrap">
+  <h2 data-t="screens_h"></h2><p class="sub" data-t="screens_p"></p>
+  <div class="rail" id="rail" tabindex="0"></div>
+</div></section>
+
 <section><div class="wrap">
   <h2 data-t="feat_h"></h2><p class="sub" data-t="feat_p"></p>
   <div class="feats" id="feats"></div>
 </div></section>
 
 
-<section id="screens"><div class="wrap">
-  <h2 data-t="screens_h"></h2><p class="sub" data-t="screens_p"></p>
-  <div class="rail" id="rail" tabindex="0"></div>
-</div></section>
 
 <section id="river"><div class="wrap">
   <h2 data-t="river_h"></h2><p class="sub" data-t="river_p"></p>
@@ -276,7 +283,7 @@ const OS=[
  {id:"ios",name:"iOS",file:"Sutra-ios.ipa",req:"iOS 13+ · IPA (sideload)"},
  {id:"linux",name:"Linux",file:"Sutra-linux-x64.tar.gz",req:"Linux x64 · GTK 3"}
 ];
-const SCREENS=["duel","hall","campaign","collection","card","play","salt","chariot","words","mirror"];
+const SCREENS=["duel","hall","draft","collection","deck","card","campaign","title","play","salt"];
 const C=DATA.counts;
 const I={
 ru:{n_decks:"Колоды",n_packs:"Паки",n_puzzles:"Задачи",n_library:"Карты",n_screens:"Экраны",n_devlog:"Девлог",n_river:"Река",n_dl:"Скачать",
@@ -294,14 +301,16 @@ ru:{n_decks:"Колоды",n_packs:"Паки",n_puzzles:"Задачи",n_library
   ["1 дек 2026","Геймдизайн","Механика Шастрартхи: Даршаны, Праманы и 3D-осмотр","Внедрили правила ККИ: зоны колоды/руки/стола/Бардо, стек эффектов LIFO, 3 Даршаны (Веданта, Санкхья, Ньяя) и альтернативную победу «Просветлением» при сборе 3 Праман. При долгом нажатии на любую карту (включая карты соперника) открывается 3D-осмотр с философией и комментарием попугая Шуки."],
   ["30 ноя 2026","Прототипы","От 4 проб единой игры к ККИ-основе","Создали 4 игровых прототипа в едином стиле: тактическую дуэль, 2D-приключение на гхате, речную одиссею на ладье и ККИ-дуэль. По итогам тестов именно карточная механика лучше всего объединила изучение философии, санскрита и босс-диспуты."]
  ],
+ modes_h:"Во что играть",modes_p:"Одна механика дуэли и шесть способов её испытать.",
+ modes:[["Кампания по реке","Эпоха за эпохой: на каждом гхате ждёт гость со своей колодой, победа над ним открывает его Лик."],["Арена «Собрание мудрецов»","Драфт: 25 карт из троек, не больше трёх поражений. Считается лучший забег."],["Коан дня","Одна дуэль с парадоксом для всех игроков. Счёт и свиток победных ходов."],["Диспут","Три спорщика подряд: каждый побеждённый открывает следующего."],["Загадка Шуки","Победите за один ход. Три такие задачи можно решить прямо на этой странице."],["Мандала колоды","Своя колода из карт наборов и выученных слов санскрита."]],
  k_feat:"Как это устроено",feat_h:"Кроме дуэлей",feat_p:"В каждой теме две пряди: «Слово» и «Мысль». Когда пройдены обе, они связываются в узел.",
  feats:[["Живые диорамы","У темы своя сцена: бросить соль в воду, обуздать колесницу, прясть ровную нить. Сначала действие, потом возражение и объяснение из того, что вы сделали."],["Театр","Спектакли с декорациями, героями и музыкой: Начикетас у Смерти, уход Сиддхартхи, диспуты в Наланде."],["Слово","Новые слова с пали и хинди, письмо деванагари чернилами, кузница сандхи и мантра на воде."],["Бардо","Мир без смерти: забытые слова не пропадают, а ждут повторения и возвращаются."],["Гость у костра","Мыслитель из другой традиции садится рядом, и вы решаете, сходятся они или спорят."],["Зеркало","Ваше имя деванагари, ваша нить из пройденного и «Какой ты философ»: этим можно поделиться."]],
  k_try:"Прямо здесь",try_h:"Попробуйте за минуту",try_p:"Три маленьких отрывка того, что ждёт в приложении.",
  tabs:{forge:"Кузница сандхи",words:"Услышать слова"},
  forge_h:"Что получится, когда звуки встретятся?",forge_p:"Выберите звук на стыке.",forge_no:"Форма не подошла, металл треснул. Попробуйте другую.",forge_next:"Следующий слиток",
  words_h:"Слова из «Лесных учений»",words_p:"Нажмите на слово. Голос синтезированный, хинди.",
- k_screens:"Приложение",screens_h:"Как это выглядит",screens_p:"Снимки собраны из самого приложения. Интерфейс есть и на английском.",
- shots:{duel:"Дуэль с гостем",hall:"Зал игр",campaign:"Река кампании",collection:"Энциклопедия карт",card:"Карта и её смысл",play:"Театр",salt:"Соль в воде",chariot:"Колесница разума",words:"Новое слово",mirror:"Зеркало"},
+ k_screens:"Приложение",screens_h:"Как это выглядит",screens_p:"Снимки из версии 2.3.1. Интерфейс есть и на английском.",
+ shots:{duel:"Дуэль с гостем",hall:"Зал игр и режимы",draft:"Арена: драфт из троек",deck:"Мандала колоды",title:"Титульный экран",campaign:"Река кампании",collection:"Энциклопедия карт",card:"Карта и её смысл",play:"Театр",salt:"Соль в воде",chariot:"Колесница разума",words:"Новое слово",mirror:"Зеркало"},
  k_river:"Маршрут",river_h:"Река знания",river_p:"От Упанишад до Нового времени.",
  k_plays:"Театр",plays_h:"Спектакли",plays_p:"Реконструкции по мотивам текстов и споров. Где разговор сочинён, это сказано прямо в спектакле.",
  k_dl:"Скачать",dl_h:"Скачать",dl_sub:"Бесплатно.",get:"Скачать",notes:"Что нового и все файлы",
@@ -329,14 +338,16 @@ en:{n_decks:"Decks",n_packs:"Packs",n_puzzles:"Puzzles",n_library:"Cards",n_scre
   ["Dec 1, 2026","Mechanics","Shastrartha CCG: Darshanas, Pramanas & 3D Inspection","Built the core CCG engine with Deck/Hand/Board/Bardo zones, LIFO effect stack, 3 Darshanas (Vedanta, Sankhya, Nyaya), and Enlightenment victory via 3 Pramanas. Long-press or tap any card (including enemy minions) for 3D inspection with Shuka’s commentary."],
   ["Nov 30, 2026","Prototypes","From 4 Game Probes to a Unified Card Game","Tested 4 playable prototypes in the Living Miniature style — Tactical Duel, 2D Ghat Adventure, River Odyssey, and CCG Duel — and chose the CCG as the unifying core of the game."]
  ],
+ modes_h:"Ways to play",modes_p:"One duel system and six ways to test it.",
+ modes:[["River campaign","Era by era: a guest with their own deck waits at every ghat, and beating them unlocks their Face card."],["Arena: Assembly of Sages","Draft 25 cards from triples, up to three defeats. Your best run counts."],["Koan of the day","One shared duel with a paradox for every player. A score and a scroll of the winning moves."],["Disputation","Three debaters in a row: each one you beat opens the next."],["Shuka’s Riddle","Win in a single turn. Three of these puzzles are playable right on this page."],["Deck Mandala","Build your own deck from set cards and the Sanskrit words you have learned."]],
  k_feat:"How it works",feat_h:"Besides duels",feat_p:"Every topic has two strands, Word and Thought. Finish both and they tie into a knot.",
  feats:[["Living dioramas","Each topic has its own scene: drop salt into water, rein in a chariot, spin an even thread. First you act, then comes an objection and an explanation drawn from what you did."],["Theater","Plays with sets, characters and music: Nachiketas before Death, Siddhartha leaving home, debates at Nalanda."],["The word","New words with Pali and Hindi, Devanagari in ink, a sandhi forge and a mantra on water."],["Bardo","A world without death: forgotten words are not lost, they wait to be reviewed and come back."],["Guest by the fire","A thinker from another tradition sits down beside you, and you decide whether they agree or quarrel."],["Mirror","Your name in Devanagari, your thread of finished lessons and “Which philosopher are you”: ready to share."]],
  k_try:"Right here",try_h:"Try it in a minute",try_p:"Three small pieces of what waits in the app.",
  tabs:{forge:"Sandhi forge",words:"Hear the words"},
  forge_h:"What happens when two sounds meet?",forge_p:"Pick the sound at the seam.",forge_no:"That mould does not fit, the metal cracked. Try another.",forge_next:"Next ingot",
  words_h:"Words from the Forest Teachings",words_p:"Tap a word. The voice is a synthetic Hindi one.",
- k_screens:"The app",screens_h:"How it looks",screens_p:"Screens rendered from the app itself, shown in Russian. The interface is also available in English.",
-  shots:{duel:"Duel with a guest",hall:"Hall of games",campaign:"Campaign river",collection:"Card encyclopedia",card:"A card and its meaning",play:"Theater",salt:"Salt in water",chariot:"Chariot of reason",words:"A new word",mirror:"Mirror"},
+ k_screens:"The app",screens_h:"How it looks",screens_p:"Screens from version 2.3.1, shown in Russian. The interface is also available in English.",
+  shots:{duel:"Duel with a guest",hall:"Hall of games and modes",draft:"Arena: draft from triples",deck:"Deck Mandala",title:"Title screen",campaign:"Campaign river",collection:"Card encyclopedia",card:"A card and its meaning",play:"Theater",salt:"Salt in water",chariot:"Chariot of reason",words:"A new word",mirror:"Mirror"},
  k_river:"The route",river_h:"River of knowledge",river_p:"From the Upanishads to the Modern Age.",
  k_plays:"Theater",plays_h:"Plays",plays_p:"Reconstructions inspired by texts and disputes. Where a conversation is invented, the play says so.",
  k_dl:"Download",dl_h:"Download",dl_sub:"Free.",get:"Download",notes:"Release notes and all files",
@@ -396,6 +407,7 @@ function render(){
   document.querySelectorAll("[data-h]").forEach(n=>n.innerHTML=t[n.dataset.h]);
   $("#lang").textContent=L==="ru"?"EN":"RU";
   $("#lang").setAttribute("aria-label",L==="ru"?"Switch to English":"Переключить на русский");
+  el("#modes-list",t.modes.map(([h,p])=>`<article class="feat"><h3>${h}</h3><p>${p}</p></article>`).join(""));
   el("#feats",t.feats.map(([h,p])=>`<article class="feat"><h3>${h}</h3><p>${p}</p></article>`).join(""));
   $("#nav-devlog").href=L==="en"?"en/devlog/":"devlog/";
   $("#foot-devlog").href=L==="en"?"en/devlog/":"devlog/";
