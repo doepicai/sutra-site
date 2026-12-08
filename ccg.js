@@ -1,9 +1,8 @@
 // The card game on the front page: altar of boxes, pack ritual, puzzles, library.
-const ruN=(n,a,b,c)=>n+" "+(n%10==1&&n%100!=11?a:n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?b:c);
 const T={
-ru:{h1:"<em>Карточная игра</em>, где побеждают не только ударом",lead:"Одиннадцать наборов по эпохам индийской мысли, от Хараппы до Ганди. Кроме победы уроном есть победа знанием: соберите три Праманы. Бесплатно, без покупных паков. Сорвите печать с коробки.",
+ru:{h1:"<em>Карточная игра</em>, где побеждают не только ударом",lead:"Три колоды в стиле ожившей миниатюры: Исток, Рассвет Вед и Упанишады. Бесплатно, без покупных паков. Сорвите печать с коробки.",
  cta:"Скачать игру",unseal:"Сорвать печать",rip:"Вскрыть пак",solve:"Решить задачу",all:"Все карты набора",cards:"карты",
- chips:[n=>ruN(CCG.sets.length,"набор","набора","наборов"),n=>ruN(n,"карта","карты","карт"),n=>ruN(CCG.sets.reduce((a,s)=>a+s.packs.length,0),"пак","пака","паков")+" рассказов","3 задачи в браузере","Без доната"],
+ chips:["3 колоды по 24 карты","15 паков рассказов",n=>n+" уникальных карт","3 задачи в браузере","Без доната"],
  pk:"Ритуал печати",ph:"Вскройте пак прямо здесь",pp:"Выберите набор и рассказ, затем проведите по верхней кромке пака. Свечение из-под рубашки выдаёт редкую карту.",
  swipe:"Проведите по пунктиру или нажмите кнопку",tear:"Разорвать",flipAll:"Открыть все",again:"Ещё пак",tap:"Нажимайте на карты, чтобы перевернуть",owned:(a,b)=>`Ваша коллекция: ${a} из ${b}`,
  dk:"Задачи дуэли",dh:"Победите, не нанеся удара",dp:"Кроме урона есть второй путь: собрать три Праманы, три способа верного знания. Три задачи на один ход, по одной на колоду.",
@@ -14,9 +13,9 @@ ru:{h1:"<em>Карточная игра</em>, где побеждают не т�
  gk:"Открытая библиотека",gh:"Все карты на ладони",gp:"Фильтры, кривая маны и осмотр каждой карты. Ссылкой на любую можно поделиться.",
  allSets:"Все наборы",types:{all:"Все",minion:"Существа",spell:"Заклинания",rare:"Редкие"},deckOnly:"Только колода",copyList:"Копировать колоду",listDone:"Список скопирован",
  shown:n=>`Показано: ${n}`,close:"Закрыть",link:"Ссылка на карту",hear:"Услышать",got:"в коллекции"},
-en:{h1:"A <em>card game</em> where a blow is not the only way to win",lead:"Eleven sets across the eras of Indian thought, from Harappa to Gandhi. Besides winning by damage you can win by knowledge: gather three Pramanas. Free, with no packs for sale. Break the seal on a box.",
+en:{h1:"A <em>card game</em> where a blow is not the only way to win",lead:"Three decks in a living-miniature style: the Source, the Vedic Dawn and the Upanishads. Free, with no packs for sale. Break the seal on a box.",
  cta:"Download the game",unseal:"Break the seal",rip:"Open a pack",solve:"Solve the puzzle",all:"All cards of the set",cards:"cards",
- chips:[n=>CCG.sets.length+" sets",n=>n+" cards",n=>CCG.sets.reduce((a,s)=>a+s.packs.length,0)+" story packs","3 puzzles in the browser","No purchases"],
+ chips:["3 decks of 24 cards","15 story packs",n=>n+" unique cards","3 puzzles in the browser","No purchases"],
  pk:"The seal ritual",ph:"Open a pack right here",pp:"Pick a set and a story, then swipe along the top edge of the pack. A glow under the card back gives away a rare one.",
  swipe:"Swipe along the dotted edge, or use the button",tear:"Tear open",flipAll:"Reveal all",again:"Another pack",tap:"Tap the cards to flip them",owned:(a,b)=>`Your collection: ${a} of ${b}`,
  dk:"Duel puzzles",dh:"Win without striking a blow",dp:"Besides damage there is a second road: gather three Pramanas, three means of true knowledge. Three one-turn puzzles, one per deck.",
@@ -69,12 +68,10 @@ function say(id){
 function theme(id){document.body.dataset.set=id}
 
 /* Altar */
-const HERO=3;
 function altar(){
-  $("#shelf").innerHTML=CCG.sets.slice(HERO).map(s=>`<button type="button" class="spine${set===s.id?" on":""}" data-box="${s.id}" aria-label="${t().unseal}: ${s.name[L]}"><span class="spine-art" style="background-image:url(${img(s.box)})"></span><span class="spine-name">${s.name[L].split(":")[0]}</span><small>${L==="ru"?ruN(s.deck.length,"карта","карты","карт"):s.deck.length+" cards"}</small></button>`).join("");
-  $("#altar").innerHTML=CCG.sets.slice(0,HERO).map(s=>`<button type="button" class="slot${set===s.id?" on open":""}" data-box="${s.id}" aria-label="${t().unseal}: ${s.name[L]}">
+  $("#altar").innerHTML=CCG.sets.map(s=>`<button type="button" class="slot${set===s.id?" on open":""}" data-box="${s.id}" aria-label="${t().unseal}: ${s.name[L]}">
   <span class="box"><span class="face back" style="background-image:url(${img(s.box)})"></span><span class="face side left" style="background-image:url(${img(s.spine)})"></span><span class="face side right" style="background-image:url(${img(s.spine)})"></span><span class="face top"></span>
-  <span class="face front" style="background-image:url(${img(s.box)})">${L==="ru"?`<img class="title" src="${img(s.title)}" alt="">`:`<span class="plate">${s.name.en.split(":")[0]}</span>`}<span class="count">${L==="ru"?ruN(s.deck.length,"карта","карты","карт"):s.deck.length+" cards"}</span><span class="foil"></span><span class="seal"><i></i><i></i></span></span></span>
+  <span class="face front" style="background-image:url(${img(s.box)})">${L==="ru"?`<img class="title" src="${img(s.title)}" alt="">`:`<span class="plate">${s.name.en.split(":")[0]}</span>`}<span class="count">${s.deck.length} ${t().cards}</span><span class="foil"></span><span class="seal"><i></i><i></i></span></span></span>
   <span class="plinth"></span><span class="slot-name">${s.name[L].split(":")[0]}</span><span class="slot-sa" lang="sa">${s.sa}</span></button>`).join("");
   setInfo();
 }
@@ -88,8 +85,8 @@ function setInfo(){
 }
 function openBox(id){
   set=set===id?null:id;
-  if(set){theme(set);packSet=set;pack=0;pulls=null;gSet=set;gCost=null;const i=PUZZLES.findIndex(p=>p.id===set);if(i>=0){pz=i;startPuzzle()}}
-  document.querySelectorAll(".slot,.spine").forEach(n=>n.classList.remove("on","open"));
+  if(set){theme(set);packSet=set;pack=0;pulls=null;gSet=set;gCost=null;pz=PUZZLES.findIndex(p=>p.id===set);startPuzzle()}
+  document.querySelectorAll(".slot").forEach(n=>n.classList.remove("on","open"));
   if(set)$(`[data-box="${set}"]`).classList.add("on","open");
   setInfo();packs();gallery();
 }
