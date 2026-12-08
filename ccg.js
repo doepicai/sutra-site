@@ -110,7 +110,7 @@ function packs(){
   const s=setOf(packSet),p=s.packs[pack];
   let table;
   if(!pulls)table=`<div class="wrapper" id="wrapper"><div class="body"><img src="${img(p.art)}" alt="${p.title[L]}"></div><div class="strip"><img src="${img(p.art)}" alt=""></div><span class="cut"></span></div><button type="button" class="btn set" data-tear>${t().tear}</button>`;
-   else table=`<div class="pulls">${pulls.map((id,i)=>`<button type="button" class="flip ${CCG.cards[id].rarity}${flipped.has(i)?" up":""}" data-flip="${i}" style="animation-delay:${i*.09}s"><span class="flip-in"><span class="tc cb"></span>${cardHtml(id,{full:true,tag:"span"})}</span></button>`).join("")}</div><p>${t().tap}</p><div class="bar"><button type="button" data-flip-all>${t().flipAll}</button><button type="button" data-again>${t().again}</button></div>`;
+   else table=`<div class="pulls">${pulls.map((id,i)=>`<button type="button" class="flip ${CCG.cards[id].rarity}${flipped.has(i)?" up":""}" data-flip="${i}" style="animation-delay:${i*.09}s"><span class="flip-in"><span class="tc cb"></span>${cardHtml(id,{full:true,tag:"span"})}</span></button>`).join("")}</div><div class="bar"><button type="button" data-again>${t().again}</button></div>`;
   $("#packs-box").innerHTML=`<div class="pick">${CCG.sets.map(x=>`<button type="button" data-pset="${x.id}" aria-pressed="${x.id===packSet}">${x.name[L].split(":")[0]}</button>`).join("")}</div>
   <div class="boosters">${s.packs.map((x,i)=>`<button type="button" data-pack="${i}" aria-pressed="${i===pack}"><img src="${img(x.art)}" alt="" loading="lazy"><span>${x.title[L].replace(/^[^:]+:\s*/,"")}</span></button>`).join("")}</div>
   <div class="table">${table}</div><div id="meter">${meter()}</div>`;
@@ -125,7 +125,7 @@ function swipe(w){
 function tear(){
   const w=$("#wrapper");if(!w||w.classList.contains("torn"))return;
   w.style.setProperty("--t","100%");w.classList.add("torn");
-  setTimeout(()=>{if(!w.isConnected)return;pulls=draw5();flipped=new Set();packs()},850);
+  setTimeout(()=>{if(!w.isConnected)return;pulls=draw5();flipped=new Set(pulls.keys());pulls.forEach(id=>owned.add(id));write("sutra-cards",[...owned]);packs();gallery()},850);
 }
 function flip(i){
   if(flipped.has(i))return openView(pulls[i]);
